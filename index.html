@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.9.13</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.14</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -161,7 +161,7 @@
 <section class="needs" id="what-you-need"><h2>What you need</h2><ul>
 <li>An RTX 30, 40 or 50, or a workstation card of these generations, <a href="your-pc.html">with 8 GB or more</a>, and <a href="https://www.nvidia.com/drivers">NVIDIA driver</a> 580 or newer. Or <a href="without-a-card.html">a rented card</a>, also <a href="google-colab.html">on Google Colab</a></li>
 <li>32 GB of RAM, <a href="your-pc.html#less-than-32-gb-of-ram">or less</a></li>
-<li>An NVMe SSD with 140 GB free. For <a href="weights.html">our larger weights</a>: 340 GB</li>
+<li>An NVMe SSD with 140 GB free. For the best picture, <a href="weights.html">4 bits</a>: one with 7 GB/s or more, and 300 GB free</li>
 <li><a href="https://www.comfy.org/download">ComfyUI</a> 0.50 or newer: install it and start it once. On Linux, our installer can do that. An old one may lack PyTorch for CUDA 12.8 or newer</li>
 </ul>
 </section>
@@ -204,7 +204,7 @@
 <pre class="shell"><code><span><i>curl</i> <i>-fsSLO</i> <i>https://raw.githubusercontent.com/mamad8c/ComfyUI-MAGI2-Mamad/main/installer.py</i>
 </span><span><i>python3</i> <i>installer.py</i>
 </span></code></pre>
-<p>The installer finds ComfyUI, installs the nodes and offers the download: 134 GB, about 3 hours at 100 Mbit/s. It asks before it changes anything. Stopped? Start it again, and it goes on.</p>
+<p>The installer finds ComfyUI, installs the nodes and offers the download: 134 GB, about 3 hours at 100 Mbit/s. For <a href="weights.html">4 bits</a>, 295 GB, add <code>--weights w4a8</code>. It asks before it changes anything. Stopped? Start it again, and it goes on.</p>
 <p>Or by hand, in the ComfyUI folder:</p>
 <pre class="shell"><code><span><i>git</i> <i>clone</i> <i>https://github.com/mamad8c/ComfyUI-MAGI2-Mamad</i> <i>custom_nodes/ComfyUI-MAGI2-Mamad</i>
 </span></code></pre>

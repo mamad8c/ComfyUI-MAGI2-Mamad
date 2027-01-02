@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="../index.html">MAGI-2 Home <small>2.9.13</small></a>
+ <a class="name" href="../index.html">MAGI-2 Home <small>2.9.14</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -335,7 +335,7 @@
 <td role="cell" data-column="Setting"><code>model</code></td>
 <td role="cell" data-column="Default">auto</td>
 <td role="cell" data-column="Range">auto, installed files</td>
-<td role="cell" data-column="What it does">The weights. auto: our file if you have it, otherwise the smallest one from Alissonerdx, because it is read fastest. Unfinished downloads are left out, and the log names the file. With other files than ours, leave <code>trunk</code> on auto; <code>quality</code>, <code>bits</code> and <code>min_bits</code> change nothing, because their bits are fixed. <a href="../weights.html">Which weights?</a></td>
+<td role="cell" data-column="What it does">The weights. auto: our file if you have it. Otherwise the smallest one from Alissonerdx, or one with 4 bits or more if the SSD reads 7 GB/s or more. Unfinished downloads are left out, and the log names the file. With other files than ours, leave <code>trunk</code> on auto; <code>quality</code>, <code>bits</code> and <code>min_bits</code> change nothing, because their bits are fixed. <a href="../weights.html">Which weights?</a></td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>ram_gb</code></td>
@@ -495,7 +495,7 @@
 <td role="cell" data-column="Setting"><code>first_step</code> ᴬ</td>
 <td role="cell" data-column="Default">1</td>
 <td role="cell" data-column="Range">1 to 10000</td>
-<td role="cell" data-column="What it does">The LoRA works from this step on. The steps before it run without it and are as long as in a clip of 16 steps. Only the scheduler <em>simple</em> changes the length of the steps</td>
+<td role="cell" data-column="What it does">The LoRA works from this step on. The steps before it run without it and are as long as in a clip of 16 steps, unless a LoRA for few steps, such as v3 or Ludicrous, works there already. Only the scheduler <em>simple</em> changes the length of the steps</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>last_step</code> ᴬ</td>
@@ -1903,7 +1903,7 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>quality</code> ᴬ</td>
 <td role="cell" data-column="Default">balanced</td>
-<td role="cell" data-column="Range">fast, balanced, best</td>
+<td role="cell" data-column="Range">fast, balanced, best, full</td>
 <td role="cell" data-column="What it does">As in <em>Sampler</em></td>
 </tr>
 <tr role="row">
@@ -2252,7 +2252,7 @@
 </table></div>
 <h2 id="magi-2-home-time-estimate">MAGI-2 Home Time Estimate<a class="anchor" href="#magi-2-home-time-estimate" aria-label="Link to this section">#</a></h2>
 <p>Shows how long a clip will take on your PC, before you press Run.</p>
-<p>Press <em>Measure this PC</em> once: it takes about 10 s, the first time longer. Before that, the estimate is a rough guess. There is none yet for Alissonerdx's 4-bit file.</p>
+<p>Press <em>Measure this PC</em> once: it takes about 10 s, the first time longer. Before that, the estimate is a rough guess.</p>
 <p>Put the node in front of the sampler: model, prompt and latent go through it unchanged. Without wires, it finds the sampler in the workflow by itself.</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: Setting, Default, Range, What it does"><table role="table">
 <thead>
@@ -2325,8 +2325,8 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>quality</code></td>
 <td role="cell" data-column="Default">balanced</td>
-<td role="cell" data-column="Range">fast, balanced, best</td>
-<td role="cell" data-column="What it does">Average bits per expert weight. <em>fast</em> 1.4, <em>balanced</em> 1.58, <em>best</em> 2.25. The first of 16 steps takes 1. <em>best</em> reads 40% more</td>
+<td role="cell" data-column="Range">fast, balanced, best, full</td>
+<td role="cell" data-column="What it does">Average bits per expert weight. <em>fast</em> 1.4, <em>balanced</em> 1.58, <em>best</em> 2.25. The first of 16 steps takes 1. <em>best</em> reads 40% more. <em>full</em>: 4 in every step, reads 2.5 times as much, for an SSD with 7 GB/s or more</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="Setting"><code>model</code></td>
@@ -2761,7 +2761,7 @@
 <tr role="row">
 <td role="cell" data-column="Setting"><code>quality</code></td>
 <td role="cell" data-column="Default">balanced</td>
-<td role="cell" data-column="Range">fast, balanced, best</td>
+<td role="cell" data-column="Range">fast, balanced, best, full</td>
 <td role="cell" data-column="What it does">As in <em>MAGI-2 Home Sampler</em></td>
 </tr>
 <tr role="row">

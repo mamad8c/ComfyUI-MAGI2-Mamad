@@ -6,11 +6,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <title>Which weights? · MAGI-2 Home</title>
-<meta name="description" content="Download in Load Model proposes the smallest file with the whole model, magi2_qtip_15_mix: 134 GB with everything else, about 3 hours at 100 Mbit/s. The...">
+<meta name="description" content="Download in Load Model shows two files by Alissonerdx on top:">
 <link rel="canonical" href="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/weights.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Which weights?">
-<meta property="og:description" content="Download in Load Model proposes the smallest file with the whole model, magi2_qtip_15_mix: 134 GB with everything else, about 3 hours at 100 Mbit/s. The...">
+<meta property="og:description" content="Download in Load Model shows two files by Alissonerdx on top:">
 <meta property="og:image" content="https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/preview.jpg"><link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./site.css?46f12dab">
 <script src="./site.js?46f12dab" data-root="./"></script>
@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.9.13</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.14</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -138,6 +138,7 @@
 <p class="where start">Start</p>
 <h1 id="which-weights">Which weights?</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#how-much-longer-do-4-bits-take">How much longer do 4 bits take?</a></li>
 <li class="l2"><a href="#download">Download</a></li>
 <li class="l3"><a href="#by-hand">By hand</a></li>
 <li class="l2"><a href="#a-text-encoder-you-already-have">A text encoder you already have</a></li>
@@ -148,7 +149,39 @@
 </ul>
 </details><div class="text">
 
-<p><em>Download</em> in <em>Load Model</em> proposes the smallest file with the whole model, <code>magi2_qtip_15_mix</code>: 134 GB with everything else, about 3 hours at 100 Mbit/s. The others are under <em>Choose other files</em>. If you already have one of these files, you need no other.</p>
+<p><em>Download</em> in <em>Load Model</em> shows two files by Alissonerdx on top:</p>
+<div class="table list" tabindex="0" role="region" aria-label="Table: , 4 bits, 1.5 bits"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader"></th>
+<th role="columnheader">4 bits</th>
+<th role="columnheader">1.5 bits</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="">Picture</td>
+<td role="cell" data-column="4 bits">the best</td>
+<td role="cell" data-column="1.5 bits">some fine detail is lost: at full size, hair and wool look slightly woven</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="">Your SSD reads</td>
+<td role="cell" data-column="4 bits">7 GB/s or more</td>
+<td role="cell" data-column="1.5 bits">less</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="">Room, with everything else</td>
+<td role="cell" data-column="4 bits">300 GB</td>
+<td role="cell" data-column="1.5 bits">140 GB</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="">Download at 100 Mbit/s</td>
+<td role="cell" data-column="4 bits">6 hours 30 min</td>
+<td role="cell" data-column="1.5 bits">3 hours</td>
+</tr>
+</tbody>
+</table></div>
+<p>4 bits are marked if your SSD is known to be fast enough and has the room. The others are under <em>Choose other files</em>. If you already have one of these files, you need no other.</p>
 <div class="table list" tabindex="0" role="region" aria-label="Table: File, Size, From, Choose it"><table role="table">
 <thead>
 <tr role="row">
@@ -160,10 +193,16 @@
 </thead>
 <tbody>
 <tr role="row">
+<td role="cell" data-column="File"><code>magi2_w4a8_int.safetensors</code></td>
+<td role="cell" data-column="Size">275 GB</td>
+<td role="cell" data-column="From"><a href="https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/tree/main">Alissonerdx</a></td>
+<td role="cell" data-column="Choose it">for the best picture: 4 bits for every expert</td>
+</tr>
+<tr role="row">
 <td role="cell" data-column="File"><code>magi2_qtip_15_mix.safetensors</code></td>
 <td role="cell" data-column="Size">113 GB</td>
-<td role="cell" data-column="From"><a href="https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/tree/main">Alissonerdx</a></td>
-<td role="cell" data-column="Choose it">to start</td>
+<td role="cell" data-column="From">Alissonerdx</td>
+<td role="cell" data-column="Choose it">for a slower SSD or a small disk</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="File">the same with <a href="workflows/fewer-experts.html">75% or 50% of the experts</a>, experimental</td>
@@ -175,7 +214,7 @@
 <td role="cell" data-column="File"><code>magi2_1-2-4bit.safetensors</code></td>
 <td role="cell" data-column="Size">318 GB</td>
 <td role="cell" data-column="From"><a href="https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit">Mamad8</a></td>
-<td role="cell" data-column="Choose it">to set the precision yourself, from 1 to 4 bits, for clips smaller than 896×512, or to read less from the SSD per step</td>
+<td role="cell" data-column="Choose it">to set the precision yourself, from 1 to 4 bits, or for clips smaller than 896×512. With <code>quality</code> <em>full</em> in the sampler, every step takes 4 bits</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="File"><code>magi2_qtip_2bit.safetensors</code></td>
@@ -188,12 +227,6 @@
 <td role="cell" data-column="Size">114 to 217 GB</td>
 <td role="cell" data-column="From">Alissonerdx</td>
 <td role="cell" data-column="Choose it">if you have it, or to mix sizes</td>
-</tr>
-<tr role="row">
-<td role="cell" data-column="File"><code>magi2_w4a8_int.safetensors</code></td>
-<td role="cell" data-column="Size">275 GB</td>
-<td role="cell" data-column="From">Alissonerdx</td>
-<td role="cell" data-column="Choose it">for 4 bits everywhere, or if you have it. It reads three times as much per step, so it needs a very fast SSD</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="File"><a href="#latentflow">LatentFlow</a>, experimental</td>
@@ -210,18 +243,69 @@
 </tbody>
 </table></div>
 <p>If you already have one of the <a href="#other-files">other public files</a>, it loads too.</p>
-<p><code>model</code> in <em>Load Model</em> on auto takes our file if it is there and complete, otherwise the smallest one from Alissonerdx. A name you choose always wins. Leave <code>trunk</code> on auto.</p>
+<p><code>model</code> in <em>Load Model</em> on auto takes our file if it is there and complete. Otherwise it takes the smallest one, or one with 4 bits or more if the SSD reads 7 GB/s or more. A name you choose always wins. Leave <code>trunk</code> on auto.</p>
 <p>With every file but ours, use 896×512 or larger: at 640×368, small faces break.</p>
+<h2 id="how-much-longer-do-4-bits-take">How much longer do 4 bits take?<a class="anchor" href="#how-much-longer-do-4-bits-take" aria-label="Link to this section">#</a></h2>
+<p>Every step reads more than twice as much from the SSD. Minutes from Run to the MP4 with 1.5 → 4 bits, calculated for 5 seconds at 896×512 in <a href="workflows/lora-6-steps.html">6 steps</a>, with 64 GB of RAM:</p>
+<div class="table list" tabindex="0" role="region" aria-label="Table: Card, SSD 3.5 GB/s, 7 GB/s, 14 GB/s"><table role="table">
+<thead>
+<tr role="row">
+<th role="columnheader">Card</th>
+<th role="columnheader">SSD 3.5 GB/s</th>
+<th role="columnheader">7 GB/s</th>
+<th role="columnheader">14 GB/s</th>
+</tr>
+</thead>
+<tbody>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5090</td>
+<td role="cell" data-column="SSD 3.5 GB/s">1.8 → 5.9</td>
+<td role="cell" data-column="7 GB/s">1.5 → 3.3</td>
+<td role="cell" data-column="14 GB/s">1.4 → 1.9</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 4090</td>
+<td role="cell" data-column="SSD 3.5 GB/s">2.5 → 6.2</td>
+<td role="cell" data-column="7 GB/s">2.0 → 3.6</td>
+<td role="cell" data-column="14 GB/s">1.8 → 2.4</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 5080</td>
+<td role="cell" data-column="SSD 3.5 GB/s">2.6 → 6.3</td>
+<td role="cell" data-column="7 GB/s">2.3 → 3.5</td>
+<td role="cell" data-column="14 GB/s">2.2 → 2.5</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 4080</td>
+<td role="cell" data-column="SSD 3.5 GB/s">3.3 → 6.6</td>
+<td role="cell" data-column="7 GB/s">2.9 → 4.2</td>
+<td role="cell" data-column="14 GB/s">2.8 → 3.3</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 3090</td>
+<td role="cell" data-column="SSD 3.5 GB/s">3.8 → 6.8</td>
+<td role="cell" data-column="7 GB/s">3.6 → 4.8</td>
+<td role="cell" data-column="14 GB/s">3.6 → 4.0</td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="Card">RTX 4060 Ti, 16 GB</td>
+<td role="cell" data-column="SSD 3.5 GB/s">5.7 → 8.2</td>
+<td role="cell" data-column="7 GB/s">5.5 → 6.4</td>
+<td role="cell" data-column="14 GB/s">5.5 → 6.1</td>
+</tr>
+</tbody>
+</table></div>
+<p>In long clips the card sets the pace, and 4 bits cost little: the 30 seconds of the <a href="workflows/main.html">main workflow</a> take 4.7 instead of 4.1 minutes on an RTX 5090, at 7 GB/s.</p>
 <h2 id="download">Download<a class="anchor" href="#download" aria-label="Link to this section">#</a></h2>
 <p>Press <em>Download</em> in <em>Load Model</em>. To get other weights later, right-click the node and choose <em>Download weights</em>. They go into ComfyUI's folder <code>models</code>, or one from <code>extra_model_paths.yaml</code>, and every file is checked.</p>
 <p>Without a browser, with ComfyUI's Python (on Windows with ComfyUI portable, double-click <code>download_windows.bat</code> in the folder of these nodes):</p>
 <pre class="shell"><code><span><i>python</i> <i>custom_nodes/ComfyUI-MAGI2-Mamad/download.py</i>
 </span></code></pre>
-<p><code>--yes</code> doesn't ask, <code>--weights ours</code> chooses, <code>--help</code> shows the rest. If Hugging Face is blocked where you live, set <code>HF_ENDPOINT</code> to a mirror, also for ComfyUI.</p>
+<p><code>--yes</code> doesn't ask, <code>--weights w4a8</code> takes 4 bits, <code>--help</code> shows the rest. If Hugging Face is blocked where you live, set <code>HF_ENDPOINT</code> to a mirror, also for ComfyUI.</p>
 <h3 id="by-hand">By hand<a class="anchor" href="#by-hand" aria-label="Link to this section">#</a></h3>
-<p>Files that you have already can <a href="faq.html#i-have-the-files-already-can-they-stay-where-they-are">stay where they are</a>. Leave them out here. The second line can be another file of the table above.</p>
+<p>Files that you have already can <a href="faq.html#i-have-the-files-already-can-they-stay-where-they-are">stay where they are</a>. Leave them out here. The second line fetches 4 bits. For 1.5, write <code>magi2_qtip_15_mix.safetensors</code> there, or another file of the table above.</p>
 <pre class="shell"><code><span><i>cd</i> <i>models</i>
-</span><span><i>hf</i> <i>download</i> <i>Alissonerdx/MAGI-2-ComfyUI</i> <i>magi2_qtip_15_mix.safetensors</i> <i>--local-dir</i> <i>diffusion_models</i>
+</span><span><i>hf</i> <i>download</i> <i>Alissonerdx/MAGI-2-ComfyUI</i> <i>magi2_w4a8_int.safetensors</i> <i>--local-dir</i> <i>diffusion_models</i>
 </span><span><i>hf</i> <i>download</i> <i>Alissonerdx/MAGI-2-ComfyUI</i> <i>qwen3.5_27b_w4a8_int.safetensors</i> <i>--local-dir</i> <i>text_encoders</i>
 </span><span><i>curl</i> <i>-L</i> <i>--create-dirs</i> <i>-o</i> <i>vae/wan2.2_vae.safetensors</i> <i>https://huggingface.co/Comfy-Org/Wan-2.2/resolve/main/split_files/vae/wan2.2_vae.safetensors</i>
 </span><span><i>curl</i> <i>-L</i> <i>--create-dirs</i> <i>-o</i> <i>magi2/ear_vae.pyt</i> <i>https://huggingface.co/earlab/EAR_VAE/resolve/main/pretrained_weight/ear_vae_44k.pyt</i>
@@ -236,8 +320,8 @@
 </thead>
 <tbody>
 <tr role="row">
-<td role="cell" data-column="File"><code>magi2_qtip_15_mix</code></td>
-<td role="cell" data-column="Size">113 GB</td>
+<td role="cell" data-column="File"><code>magi2_w4a8_int</code></td>
+<td role="cell" data-column="Size">275 GB</td>
 <td role="cell" data-column="What it does">MAGI-2. Put it on your fastest SSD; a link works</td>
 </tr>
 <tr role="row">
@@ -481,7 +565,7 @@
 <tbody>
 <tr role="row">
 <td role="cell" data-column="">Bits per expert weight</td>
-<td role="cell" data-column="Our file">1.58 on average, chosen for every expert and step</td>
+<td role="cell" data-column="Our file">1.58 on average, chosen for every expert and step. 4 for all with <code>quality</code> <em>full</em></td>
 <td role="cell" data-column="QTIP">2 for all, or 1.5 and 2 in the Mix</td>
 <td role="cell" data-column="4-bit file">4 for all</td>
 </tr>
@@ -493,7 +577,7 @@
 </tr>
 <tr role="row">
 <td role="cell" data-column="">Read per step, with 32 GB of RAM</td>
-<td role="cell" data-column="Our file">80 to 90 GB</td>
+<td role="cell" data-column="Our file">80 to 90 GB, with <em>full</em> about 220 GB (calculated)</td>
 <td role="cell" data-column="QTIP">114 GB, Mix 102 GB</td>
 <td role="cell" data-column="4-bit file">250 GB</td>
 </tr>
@@ -520,6 +604,7 @@
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/weights.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#how-much-longer-do-4-bits-take">How much longer do 4 bits take?</a></li>
 <li class="l2"><a href="#download">Download</a></li>
 <li class="l3"><a href="#by-hand">By hand</a></li>
 <li class="l2"><a href="#a-text-encoder-you-already-have">A text encoder you already have</a></li>

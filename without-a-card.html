@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.9.13</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.14</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -143,11 +143,11 @@
 <h2 id="google-colab">Google Colab<a class="anchor" href="#google-colab" aria-label="Link to this section">#</a></h2>
 <p>Experimental. A notebook with three cells installs everything and opens ComfyUI: <a href="google-colab.html">On Google Colab</a>. On an A100, 5 seconds at 896×512 take 3 min 54 s, the first clip 8 min 13 s.</p>
 <h2 id="a-rented-machine">A rented machine<a class="anchor" href="#a-rented-machine" aria-label="Link to this section">#</a></h2>
-<p>On RunPod, vast.ai or another provider, take a template with PyTorch, 170 GB of disk (350 GB for our own file), a local NVMe SSD and driver 580 or newer, for an H100 or H200 better 595. In its terminal, in the folder with the space (<code>df -h</code> shows it):</p>
+<p>On RunPod, vast.ai or another provider, take a template with PyTorch, 170 GB of disk (310 GB for <a href="weights.html">4 bits</a>, 350 GB for our own file), a local NVMe SSD and driver 580 or newer, for an H100 or H200 better 595. In its terminal, in the folder with the space (<code>df -h</code> shows it):</p>
 <pre class="shell"><code><span><i>curl</i> <i>-fsSLO</i> <i>https://raw.githubusercontent.com/mamad8c/ComfyUI-MAGI2-Mamad/main/installer.py</i> <i>&amp;&amp;</i> <i>python3</i> <i>installer.py</i> <i>--new</i> <i>--start</i>
 </span></code></pre>
 <p>It shows card, RAM and disk, then installs ComfyUI, PyTorch and the nodes, downloads the weights and starts ComfyUI. The same line goes on after a stop, and starts ComfyUI again after a restart.</p>
-<p><strong>Is the machine right?</strong> <code>python3 installer.py --check</code> measures it in 30 seconds and installs nothing.</p>
+<p><strong>Is the machine right?</strong> <code>python3 installer.py --check</code> measures it in 30 seconds and installs nothing. If the SSD reads 7 GB/s or more, add <code>--weights w4a8</code> to the first line for weights with 4 bits, the best picture.</p>
 <p><strong>Open ComfyUI</strong>, from the terminal of your PC. Take the SSH command that your provider shows, and add <code>-L 8188:127.0.0.1:8188</code>:</p>
 <pre class="shell"><code><span><i>ssh</i> <i>-L</i> <i>8188:127.0.0.1:8188</i> <i>root@ADDRESS</i> <i>-p</i> <i>PORT</i>
 </span></code></pre>

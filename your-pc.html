@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.9.13</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.14</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -190,6 +190,10 @@
 <tr role="row">
 <td role="cell" data-column="You have">16 or 24 GB of RAM</td>
 <td role="cell" data-column="What to do">Close the browser and other large programs. <a href="#less-than-32-gb-of-ram">More</a></td>
+</tr>
+<tr role="row">
+<td role="cell" data-column="You have">an SSD with 7 GB/s or more, and 300 GB free</td>
+<td role="cell" data-column="What to do">Take the weights with <a href="weights.html">4 bits</a>: more fine detail</td>
 </tr>
 <tr role="row">
 <td role="cell" data-column="You have">a slow SSD: the <a href="reference/report.html">report</a> shows how long the card waited for it</td>
@@ -379,7 +383,7 @@
 <p>What helps:</p>
 <ol>
 <li>Look in the BIOS whether the slot of your NVMe SSD runs at x4. It costs nothing, and raised 1.7 GB/s to 3.3 on one PC with an RTX 5090.</li>
-<li>Move <code>magi2_1-2-4bit.safetensors</code> to your fastest SSD and leave a link in <code>models/diffusion_models</code>.</li>
+<li>Move the weights, such as <code>magi2_1-2-4bit.safetensors</code>, to your fastest SSD and leave a link in <code>models/diffusion_models</code>. If you took 4 bits, <a href="weights.html">1.5 bits</a> read less than half as much.</li>
 <li>Take <a href="workflows/lora-8-steps.html">8 steps</a> instead of 16. The clip reads less in all.</li>
 <li>Make <a href="workflows/several-clips.html">several clips in one run</a>. They share the reading: four took 2 min 11 s each at 3.5 GB/s.</li>
 <li>Add RAM. It holds experts, so fewer are read.</li>
@@ -476,9 +480,9 @@
 <p>The <a href="reference/report.html">report</a> says what was chosen. To choose yourself, use <code>piece_tokens</code>, <code>waiting_tokens</code> and <code>trunk_from_ssd</code> in <a href="reference/settings.html#magi-2-home-load-model">Load Model</a>.</p>
 <h2 id="a-rented-machine-or-a-container">A rented machine or a container<a class="anchor" href="#a-rented-machine-or-a-container" aria-label="Link to this section">#</a></h2>
 <p><a href="without-a-card.html">From an empty machine to the open page</a>: one command. <code>python3 installer.py --check</code> measures card, driver, RAM and drive in 30 seconds and installs nothing.</p>
-<p>Check these before you download 134 GB:</p>
+<p>Check these before you download 134 GB or more:</p>
 <ul>
-<li><strong>SSD:</strong> ask for a local NVMe SSD.</li>
+<li><strong>SSD:</strong> ask for a local NVMe SSD. If it reads 7 GB/s or more, take <a href="weights.html">4 bits</a>: add <code>--weights w4a8</code>.</li>
 <li><strong>RAM:</strong> the limit of the container counts, not the RAM of the machine. The nodes stay below it.</li>
 <li><strong>Driver:</strong> 580 or newer. You cannot change it from inside a container.</li>
 <li><strong>Processors:</strong> if you may use fewer than the report shows under &quot;Threads&quot;, set <code>OMP_NUM_THREADS</code> to that number before you start ComfyUI.</li>

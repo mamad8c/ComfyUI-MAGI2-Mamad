@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.9.13</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.14</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -179,7 +179,7 @@
 <p>No. The nodes only read the model file. But reading for minutes makes it hot. <a href="your-pc.html#a-slow-ssd">Keep it cool</a></p>
 <h2 id="files">Files<a class="anchor" href="#files" aria-label="Link to this section">#</a></h2>
 <h3 id="which-file-do-i-download">Which file do I download?<a class="anchor" href="#which-file-do-i-download" aria-label="Link to this section">#</a></h3>
-<p><em>Download</em> in <em>Load Model</em> proposes the smallest one with the whole model, 113 GB, and puts it in its place with the other files. One is enough. <a href="weights.html">Which weights?</a></p>
+<p>4 bits (275 GB) for the best picture, if your SSD reads 7 GB/s or more. Otherwise 1.5 bits (113 GB). <em>Download</em> in <em>Load Model</em> shows both on top, and puts the one you choose in its place with the other files. One is enough. <a href="weights.html">Which weights?</a></p>
 <h3 id="can-i-use-the-files-of-alissonerdx-or-mesmertech">Can I use the files of Alissonerdx or mesmertech?<a class="anchor" href="#can-i-use-the-files-of-alissonerdx-or-mesmertech" aria-label="Link to this section">#</a></h3>
 <p>Yes, and then you need no other weights. Clips don't look better because of who made the file: all of them come from the same model. The names tell whose they are: <code>magi2_1-2-4bit</code> is ours, <code>magi2_qtip_…</code>, <code>magi2_w4a8_int</code> and <code>entropack_…</code> are by Alissonerdx, <em>INT4 ConvRot</em> is by mesmertech. All are made from Sand.ai's MAGI-2. <a href="weights.html">Which weights?</a></p>
 <h3 id="i-have-the-files-already-can-they-stay-where-they-are">I have the files already. Can they stay where they are?<a class="anchor" href="#i-have-the-files-already-can-they-stay-where-they-are" aria-label="Link to this section">#</a></h3>
@@ -217,7 +217,7 @@
 <h3 id="why-does-a-longer-clip-sometimes-take-hardly-longer">Why does a longer clip sometimes take hardly longer?<a class="anchor" href="#why-does-a-longer-clip-sometimes-take-hardly-longer" aria-label="Link to this section">#</a></h3>
 <p>Every step reads the experts from the SSD once, however long the clip is. As long as the card waits for the SSD, more seconds cost little.</p>
 <h3 id="are-fewer-bits-faster">Are fewer bits faster?<a class="anchor" href="#are-fewer-bits-faster" aria-label="Link to this section">#</a></h3>
-<p>Yes, if your card waits for the SSD, because less is read: <code>quality</code> <em>best</em> reads 40% more than <em>balanced</em>. The 4-bit file by Alissonerdx reads three times as much.</p>
+<p>Yes, if your card waits for the SSD, because less is read: <code>quality</code> <em>best</em> reads 40% more than <em>balanced</em>, <em>full</em> 2.5 times as much, and the 4-bit file by Alissonerdx three times. In long clips the card sets the pace, and more bits cost little. <a href="weights.html#how-much-longer-do-4-bits-take">How much longer?</a></p>
 <h3 id="can-i-use-sol-spark-or-sage-attention">Can I use Sol, Spark or Sage attention?<a class="anchor" href="#can-i-use-sol-spark-or-sage-attention" aria-label="Link to this section">#</a></h3>
 <p>Spark, Sol and our own Mamad-Attn, yes: with the <em>Attention</em> node. They save time in large or long clips with a fast SSD. Sage is not built in. <a href="workflows/attention.html">Cheaper attention</a></p>
 <h3 id="what-is-mamad-attn">What is Mamad-Attn?<a class="anchor" href="#what-is-mamad-attn" aria-label="Link to this section">#</a></h3>
@@ -240,8 +240,9 @@
 <p>In the prompt, say <a href="prompts.html#several-shots-in-one-clip">how many people there are and where each one stands</a>, in every shot. Set <code>steps</code> to 8, <code>strength_model</code> to 0.8, <code>skip_layers</code> to <code>0,1</code> and <code>first_step</code> to 5. If a clip still fails, try another seed, or 16 steps without the LoRA.</p>
 <h3 id="the-sound-is-dull-what-can-i-do">The sound is dull. What can I do?<a class="anchor" href="#the-sound-is-dull-what-can-i-do" aria-label="Link to this section">#</a></h3>
 <p>Set <code>treble_db</code> in <em>Decode</em> to 3: with the same seed, this takes seconds. If quiet words get lost, switch on <code>even_loudness</code> there too. For the next clip, describe a <a href="prompts.html#speech">close microphone</a> in the prompt. With a LoRA, also compare the same seed with <code>sound_strength</code> 0 in <em>Load LoRA</em>. Or try our <a href="workflows/lora-8-steps.html#a-lora-for-the-sound">LoRA for the sound</a>, an experiment.</p>
-<h3 id="how-much-quality-do-i-lose-below-2-bits">How much quality do I lose below 2 bits?<a class="anchor" href="#how-much-quality-do-i-lose-below-2-bits" aria-label="Link to this section">#</a></h3>
-<p>At 1.58 bits on average, the default, the error in the picture is the same as with 2 bits for every expert, and in the sound about half. The experts that matter most for your clip get 2 or 4 bits, the others 1. <a href="reference/how-it-works.html#why-it-is-built-this-way">How it works</a></p>
+<h3 id="how-much-quality-do-i-lose-under-4-bits">How much quality do I lose under 4 bits?<a class="anchor" href="#how-much-quality-do-i-lose-under-4-bits" aria-label="Link to this section">#</a></h3>
+<p>Some fine detail: at full size, hair and wool look slightly woven. If your SSD reads 7 GB/s or more, take <a href="weights.html">4 bits</a>.</p>
+<p>Our file chooses the bits itself. At 1.58 on average, the default, the error in the picture is the same as with 2 bits for every expert, and in the sound about half. The experts that matter most for your clip get 2 or 4 bits, the others 1. <a href="reference/how-it-works.html#why-it-is-built-this-way">How it works</a></p>
 <h3 id="can-i-give-the-last-steps-more-bits">Can I give the last steps more bits?<a class="anchor" href="#can-i-give-the-last-steps-more-bits" aria-label="Link to this section">#</a></h3>
 <p>Yes, with a plan in <code>bits</code> of <em>Sampler (Advanced)</em>: <code>2.25*13+4*3</code> takes 2.25 bits in the first 13 steps and 4 in the last three. The numbers behind the stars must add up to your steps.</p>
 <h3 id="what-does-1-bit-mean-in-the-log">What does &quot;1 bit&quot; mean in the log?<a class="anchor" href="#what-does-1-bit-mean-in-the-log" aria-label="Link to this section">#</a></h3>

@@ -19,7 +19,7 @@
 <a class="skip" href="#content">Skip to content</a>
 <header class="top">
  <button class="icon menu" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
- <a class="name" href="index.html">MAGI-2 Home <small>2.9.13</small></a>
+ <a class="name" href="index.html">MAGI-2 Home <small>2.9.14</small></a>
  <button class="find" type="button" data-search aria-label="Search">
   <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
   <span>Search, or paste an error</span><kbd>/</kbd>
@@ -138,6 +138,7 @@
 <p class="where reference">Reference</p>
 <h1 id="changelog">Changelog</h1>
 <details class="toc-small"><summary>On this page</summary><ul>
+<li class="l2"><a href="#2914">2.9.14</a></li>
 <li class="l2"><a href="#2913">2.9.13</a></li>
 <li class="l2"><a href="#2912">2.9.12</a></li>
 <li class="l2"><a href="#2910">2.9.10</a></li>
@@ -178,6 +179,24 @@
 </ul>
 </details><div class="text">
 
+<h2 id="2914">2.9.14<a class="anchor" href="#2914" aria-label="Link to this section">#</a></h2>
+<p><strong>New</strong></p>
+<ul>
+<li><em>Download</em> in <em>Load Model</em> shows two files on top: 4 bits, the best picture, for an SSD with 7 GB/s or more, and 1.5 bits for a slower SSD or a small disk. <a href="weights.html">Which weights?</a></li>
+<li><code>quality</code> has one more choice, <em>full</em>: with our own file, every step takes 4 bits. By calculation, it reads 2.5 times as much as <em>balanced</em></li>
+</ul>
+<p><strong>Better</strong></p>
+<ul>
+<li><code>model</code> on auto takes a file with 4 bits or more instead of a smaller one, if both are there and the SSD reads 7 GB/s or more. The same seed then gives another clip: to keep the old one, choose the smaller file by name</li>
+<li><em>Time Estimate</em> knows Alissonerdx's file with 4 bits</li>
+<li>Lines with numbers, such as <em>Weights: QTIP, 2 bits</em>, are in your language. Until now they stayed English</li>
+<li><code>installer.py --check</code> says whether the drive is fast enough for 4 bits</li>
+<li>The report says if the same LoRA file works twice in a step, and if a LoRA for the sound also changes the picture</li>
+</ul>
+<p><strong>Fixed</strong></p>
+<ul>
+<li>A second LoRA that starts later no longer changes the steps before it, if a LoRA for few steps, such as MAGI-2-Ludicrous, works in them already</li>
+</ul>
 <h2 id="2913">2.9.13<a class="anchor" href="#2913" aria-label="Link to this section">#</a></h2>
 <p><strong>New</strong></p>
 <ul>
@@ -912,6 +931,7 @@
 <p class="edit"><a href="https://github.com/mamad8c/ComfyUI-MAGI2-Mamad/blob/main/docs/changelog.md">This page on GitHub</a></p>
 </article>
 <aside class="toc" aria-label="On this page"><h2>On this page</h2><ul>
+<li class="l2"><a href="#2914">2.9.14</a></li>
 <li class="l2"><a href="#2913">2.9.13</a></li>
 <li class="l2"><a href="#2912">2.9.12</a></li>
 <li class="l2"><a href="#2910">2.9.10</a></li>
