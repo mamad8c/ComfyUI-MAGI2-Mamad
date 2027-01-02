@@ -223,7 +223,7 @@
 "**To make one again:** its seed in *Sampler*, and 1 in *How many pictures*.": "**Birini yeniden yapmak için:** *Sampler* içine onun seed'ini, *How many pictures* içine 1 yazın.",
 "**Size:** up to 4096×4096.": "**Boyut:** en fazla 4096×4096.",
 "**Clearer small writing in the background:** `steps` 16, and `strength_model` 0 in *Load LoRA*. Takes 235 s.": "**Arka planda daha net küçük yazılar:** `steps` 16, *Load LoRA* içinde `strength_model` 0. 235 sn sürer.",
-"**Cleaner wool and hair at full size:** choose *EntroPack 3.4* (213 GB) in *Load Model* if you have it. *QTIP Mix* (113 GB) makes them look slightly woven.": "**Gerçek boyutta daha temiz yün ve saç:** varsa *Load Model* içinde *EntroPack 3.4* (213 GB) seçin. *QTIP Mix* (113 GB) ile hafifçe dokunmuş gibi görünürler.",
+"**Cleaner wool and hair at full size:** choose a file with 4 bits in *Load Model*, or *EntroPack 3.4* (213 GB). *QTIP Mix* (113 GB) makes them look slightly woven.": "**Gerçek boyutta daha temiz yün ve saç:** *Load Model* içinde 4 bitlik bir dosya ya da *EntroPack 3.4* (213 GB) seçin. *QTIP Mix* (113 GB) ile hafifçe dokunmuş gibi görünürler.",
 "It makes 5 seconds with sound at 896×512.": "896×512 boyutunda sesli 5 saniye yapar.",
 "*Choose Quality* sets the steps and the LoRA. Its menu shows how long your clip takes on this PC:": "*Choose Quality* adımları ve LoRA'yı ayarlar. Menüsü klibinizin bu bilgisayarda ne kadar süreceğini gösterir:",
 "- **Fast**: 8 steps, the first 6 smaller. A little softer": "- **Fast**: 8 adım, ilk 6'sı daha küçük. Biraz daha yumuşak",

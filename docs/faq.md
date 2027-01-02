@@ -58,7 +58,7 @@ No. The nodes only read the model file. But reading for minutes makes it hot. [K
 
 ### Which file do I download?
 
-*Download* in *Load Model* proposes the smallest one with the whole model, 113 GB, and puts it in its place with the other files. One is enough. [Which weights?](weights.md)
+4 bits (275 GB) for the best picture, if your SSD reads 7 GB/s or more. Otherwise 1.5 bits (113 GB). *Download* in *Load Model* shows both on top, and puts the one you choose in its place with the other files. One is enough. [Which weights?](weights.md)
 
 ### Can I use the files of Alissonerdx or mesmertech?
 
@@ -125,7 +125,7 @@ Every step reads the experts from the SSD once, however long the clip is. As lon
 
 ### Are fewer bits faster?
 
-Yes, if your card waits for the SSD, because less is read: `quality` *best* reads 40% more than *balanced*. The 4-bit file by Alissonerdx reads three times as much.
+Yes, if your card waits for the SSD, because less is read: `quality` *best* reads 40% more than *balanced*, *full* 2.5 times as much, and the 4-bit file by Alissonerdx three times. In long clips the card sets the pace, and more bits cost little. [How much longer?](weights.md#how-much-longer-do-4-bits-take)
 
 ### Can I use Sol, Spark or Sage attention?
 
@@ -171,9 +171,11 @@ In the prompt, say [how many people there are and where each one stands](prompts
 
 Set `treble_db` in *Decode* to 3: with the same seed, this takes seconds. If quiet words get lost, switch on `even_loudness` there too. For the next clip, describe a [close microphone](prompts.md#speech) in the prompt. With a LoRA, also compare the same seed with `sound_strength` 0 in *Load LoRA*. Or try our [LoRA for the sound](workflows/lora-8-steps.md#a-lora-for-the-sound), an experiment.
 
-### How much quality do I lose below 2 bits?
+### How much quality do I lose under 4 bits?
 
-At 1.58 bits on average, the default, the error in the picture is the same as with 2 bits for every expert, and in the sound about half. The experts that matter most for your clip get 2 or 4 bits, the others 1. [How it works](reference/how-it-works.md#why-it-is-built-this-way)
+Some fine detail: at full size, hair and wool look slightly woven. If your SSD reads 7 GB/s or more, take [4 bits](weights.md).
+
+Our file chooses the bits itself. At 1.58 on average, the default, the error in the picture is the same as with 2 bits for every expert, and in the sound about half. The experts that matter most for your clip get 2 or 4 bits, the others 1. [How it works](reference/how-it-works.md#why-it-is-built-this-way)
 
 ### Can I give the last steps more bits?
 

@@ -223,7 +223,7 @@
 "**To make one again:** its seed in *Sampler*, and 1 in *How many pictures*.": "**重新生成其中一张：** 在 *Sampler* 里填它的种子，在 *How many pictures* 里填 1。",
 "**Size:** up to 4096×4096.": "**尺寸：** 最大 4096×4096。",
 "**Clearer small writing in the background:** `steps` 16, and `strength_model` 0 in *Load LoRA*. Takes 235 s.": "**让背景里的小字更清楚：** `steps` 设为 16，并把 *Load LoRA* 里的 `strength_model` 设为 0。需要 235 秒。",
-"**Cleaner wool and hair at full size:** choose *EntroPack 3.4* (213 GB) in *Load Model* if you have it. *QTIP Mix* (113 GB) makes them look slightly woven.": "**让毛线和头发在原尺寸下更干净：** 如果您有 *EntroPack 3.4*（213 GB），请在 *Load Model* 里选择它。用 *QTIP Mix*（113 GB）时，它们看起来有点像织物纹理。",
+"**Cleaner wool and hair at full size:** choose a file with 4 bits in *Load Model*, or *EntroPack 3.4* (213 GB). *QTIP Mix* (113 GB) makes them look slightly woven.": "**让毛线和头发在原尺寸下更干净：** 请在 *Load Model* 里选择 4 位的文件，或 *EntroPack 3.4*（213 GB）。用 *QTIP Mix*（113 GB）时，它们看起来有点像织物纹理。",
 "It makes 5 seconds with sound at 896×512.": "它生成 896×512、5 秒、有声音的片段。",
 "*Choose Quality* sets the steps and the LoRA. Its menu shows how long your clip takes on this PC:": "*Choose Quality* 设置步数和 LoRA。它的菜单显示您的片段在这台电脑上需要多久：",
 "- **Fast**: 8 steps, the first 6 smaller. A little softer": "- **Fast**：8 步，前 6 步尺寸较小。稍微柔和一点",

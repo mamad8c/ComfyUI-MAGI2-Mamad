@@ -18,7 +18,7 @@ OURS = {"MAGI2HomeSampler", "MAGI2HomeKSampler", "MAGI2HomeKSamplerAdvanced", "M
 ONE, TOGETHER = {"MAGI2HomeGeneration", "MAGI2HomeGenerationAdvanced", "MAGI2HomeGenerationCustom"}, "MAGI2HomeRunTogether"                      # ONE: describes a generation, TOGETHER runs them
 MODEL, LOADER, LATENT = "MAGI2HomeForKSampler", "MAGI2HomeLoadModel", ("latent_image", "samples", "latent", "video_latent", "av_latent")
 DEFAULT = {"width": 896, "height": 512, "seconds": 5., "fps": 12.5, "steps": 16, "bits": 1.58, "clips": 1}
-QUALITY = {"fast": 1.4, "balanced": 1.58, "best": 2.25}
+QUALITY = {"fast": 1.4, "balanced": 1.58, "best": 2.25, "full": 4}
 CLIPS = "batch_size", "clips"                                        # clips at once: in the empty latent, and in the older sampler
 
 
@@ -623,6 +623,7 @@ def _one(graph, at, wires, me):
     more["bits"] = None if text == "auto" else text
 
     # what lies between the files and the sampler
+    from .engine.when import level_at, short_steps
     loras, late, count, seen, ways = [], [], 0, set(), above + ([_source(graph, graph[model], "model")] if model else [])
     attention_seen = False
     while ways:
@@ -653,7 +654,7 @@ def _one(graph, at, wires, me):
             if strength:
                 name = of(here, "lora_name")[0] or next((v for v in given.values() if isinstance(v, str) and v.endswith(".safetensors")), None)
                 count += 1
-                spec = dict(strength=strength, skip_layers=of(here, "skip_layers")[0] or "", **({"kinds": kinds} if kinds else {}))
+                spec = dict(path=_lora_path(name) or name or "", strength=strength, skip_layers=of(here, "skip_layers")[0] or "", **({"kinds": kinds} if kinds else {}))
                 for key, slot, default in (("first", "first_step", 1), ("last", "last_step", 10000)):
                     value = _number(of(here, slot)[0])
                     if value is not None and value != default:
@@ -666,6 +667,9 @@ def _one(graph, at, wires, me):
                         spec[slot] = min(1., max(0., value))
                     elif slot in given:
                         more["provisional"] = True
+                part = spec.get("start_percent", 0.), spec.get("end_percent", 1.)
+                if part != (0., 1.):                                 # not at every noise level of its steps
+                    spec["noise"] = tuple(map(level_at, part))
                 some = [spec]
                 if of(here, "sound_when")[0] == "beside the picture":                            # what it does to the picture, and what a second sound gets: engine/second_sound.py
                     picture, sound = kinds or (strength, strength)
@@ -700,7 +704,6 @@ def _one(graph, at, wires, me):
                 also.append(f"{few} small step{'s' if few > 1 else ''}")
         ways.append(_source(graph, graph[here], "model"))
     if loras:
-        from .engine.when import short_steps
         more["loras"], more["lora_specs"], more["short"] = loras[::-1], late[::-1], short_steps(late)
         also.append("1 LoRA" if count == 1 else f"{count} LoRAs")
     more["read_ahead"] = "auto" if node["class_type"] in OURS and not (_behind(graph, node, me) and wires["positive"]) else "off"       # it reads ahead only if the prompt can wait
@@ -775,7 +778,7 @@ def _bits(value):
     """What was typed for the bits -> (quality, bits) as the nodes have them."""
     text = str(value).strip().lower().replace(",", ".")
     for name, bits in QUALITY.items():
-        if text == name or _number(text) == bits:
+        if text == name or name != "full" and _number(text) == bits:       # 4 alone is a number like 3: fewer bits in the first step
             return name, "auto"
     return None, text
 
@@ -854,13 +857,15 @@ def _held():
     return True, (last.loader.host_bytes + (last.trunk.size if last.trunk else 0)) / 1e9
 
 
-def _paths(names):
+def _paths(one):
+    """one: what find() says about a sampler."""
+    names, reads = one["files"], one["pc"].get("ssd_gb_s")
     if not names or not all(isinstance(n, str) for n in names):
         return None
     try:
         from .nodes import AUTO, _files, _instead
-        other = _instead(names[0])
-        return _files(other, AUTO) if other else _files(*names)
+        other = _instead(names[0], reads)
+        return _files(other, AUTO, reads) if other else _files(*names, reads)
     except Exception:                                                # not installed: the formula can do without
         return None
 
@@ -955,7 +960,7 @@ def _wish(found, typed, real, warm=False, encoded=None, begun=False):
                 header = _lora(path, one["strength"], skip, **({"mine": mine(one)} if "set" in one else {}))
                 if header is None:
                     header = dict(rank=32, matrices=4 * (40 - len(skip)), assumed=True)
-                read.append({**header, **{k: spec[k] for k in ("first", "last", "kinds", "beside") if k in spec}, "strength": one["strength"], **{k: one[k] for k in ("noise", "most", "on_own") if k in one}})
+                read.append({**header, **{k: spec[k] for k in ("path", "first", "last", "kinds", "beside") if k in spec}, "strength": one["strength"], **{k: one[k] for k in ("noise", "most", "on_own") if k in one}})
         wish["loras"] = read
     counts = [_tokens(p) for p in found["prompts"] if p]
     wish["text_tokens"] = real.get("text_tokens") or (round(sum(counts) / len(counts)) if counts and all(counts) else None)
@@ -1001,9 +1006,9 @@ def answer(graph, tried=None, sampler=None, encoded=None, me=None, real=None, be
     if "latent_frames" in real and (more.get("latent_frames") or clip_frames(written, rate, more.get("first_frame"), more.get("last_frame"))[0]) != real["latent_frames"]:
         found["request"]["latent_frames"] = real["latent_frames"]    # otherwise keep the length as the user wrote it
         clip["seconds"] = {**clip["seconds"], "value": round(max(0, (real["latent_frames"] - 1) * 4 - 1) / clip["fps"]["value"], 2), "from": "from the latent"}
-    files = _paths(found["files"])
+    files = _paths(found)
     for one in (found, *several):                                    # a file with one size for all experts: the quality of the sampler changes nothing
-        fixed = _fixed_bits(_paths(one["files"]), one["request"].get("bits"))
+        fixed = _fixed_bits(_paths(one), one["request"].get("bits"))
         if fixed:
             one["clip"]["bits"] = {**one["clip"]["bits"], "value": str(fixed), "from": "set by the file", "fixed": fixed.always}
     out = {k: found[k] for k in ("samplers", "sampler", "clip", "also", "text", "latent", "references")}
@@ -1076,8 +1081,8 @@ def _helps(found, typed, out, ask, several):
     from .engine import advice, estimate as E
     base = out["tried"] or out["now"]
     pc = {k: v.get("value") for k, v in base["pc"].items() if isinstance(v, dict)}
-    fixed = _fixed_bits(_paths(found["files"]))
-    weights = None if several else typed["clip"].get("weights") or {None: "ours", "2": "qtip", "1.583": "qtip15"}.get(fixed)
+    fixed = _fixed_bits(_paths(found))
+    weights = None if several else typed["clip"].get("weights") or {None: "ours", "2": "qtip", "1.583": "qtip15", "4": "w4a8"}.get(fixed)
 
     def tried(change):
         return ask({part: {k: v for k, v in {**typed[part], **change[part]}.items() if v is not None} for part in ("clip", "pc")}, quick=True)
@@ -1296,7 +1301,7 @@ def _measure(body):
                 return {"error": "Wait until the ComfyUI queue is empty."}
             found = find(body.get("graph") or {}, body.get("sampler"), body.get("me"))
             give_back.make_room(mm, 1e30, mm.get_torch_device())
-            return measure.measure(mm.get_torch_device(), _paths(found["files"]), folder(), clip=_wish(found, {}, {}))
+            return measure.measure(mm.get_torch_device(), _paths(found), folder(), clip=_wish(found, {}, {}))
     finally:
         _gpu.release()
 

@@ -28,7 +28,7 @@ MAGI-2 also makes pictures from text, up to 4096×4096.
 | Other pictures | `seed` in *Sampler*. The first picture gets this number, the next ones the numbers after it |
 | One of them again | Its seed in *Sampler*, and 1 in *How many pictures* |
 | Clearer small writing in the background | `steps` 16, and `strength_model` 0 in *Load LoRA*: 235 s instead of 135 s |
-| Cleaner wool and hair at full size | *EntroPack 3.4* (213 GB) in *Load Model*, if you have it. *QTIP Mix* (113 GB) makes them look slightly woven |
+| Cleaner wool and hair at full size | A file with [4 bits](../weights.md) in *Load Model*, or *EntroPack 3.4* (213 GB). *QTIP Mix* (113 GB) makes them look slightly woven |
 
 It needs 8 steps instead of 16 thanks to a [LoRA](lora-8-steps.md), a small file that changes the model, here at a strength of 0.4.
 

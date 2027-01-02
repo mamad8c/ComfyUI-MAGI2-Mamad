@@ -9,7 +9,7 @@ The line at the bottom says how long the clip will take, or what is missing, wit
 - **`sampler_name`** (advanced, default euler): euler is the model's own. uni_pc, res_multistep and dpmpp_2m also use the steps before, in the same time. heun and others compute the model twice per step
 - **`scheduler`** (advanced, default simple): how the noise falls. simple is the model's own
 - **`denoise`** (advanced, default 1): 1 makes a new clip. Lower keeps more of the clip in `latent_image`. The number of steps stays the same
-- **`quality`** (default balanced): average bits per expert weight. *fast* 1.4, *balanced* 1.58, *best* 2.25. The first of 16 steps takes 1. *best* reads 40% more: 2% longer steps with 11.5 GB/s (RTX PRO 4500)
+- **`quality`** (default balanced): average bits per expert weight. *fast* 1.4, *balanced* 1.58, *best* 2.25. The first of 16 steps takes 1. *best* reads 40% more: 2% longer steps with 11.5 GB/s (RTX PRO 4500). *full*: 4 in every step, reads 2.5 times as much, for an SSD with 7 GB/s or more
 - **`model`** (wire): from *Load Model* or *Load LoRA*
 - **`positive`** (wire): the encoded prompt; for several clips, all prompts
 - **`latent_image`** (wire): from *Empty Latent*, or a clip to change

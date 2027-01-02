@@ -41,7 +41,7 @@ Chooses the MAGI-2 weights, and how much RAM and card memory they may use. The a
 
 | Setting | Default | Range | What it does |
 |---|---|---|---|
-| `model` | auto | auto, installed files | The weights. auto: our file if you have it, otherwise the smallest one from Alissonerdx, because it is read fastest. Unfinished downloads are left out, and the log names the file. With other files than ours, leave `trunk` on auto; `quality`, `bits` and `min_bits` change nothing, because their bits are fixed. [Which weights?](../weights.md) |
+| `model` | auto | auto, installed files | The weights. auto: our file if you have it. Otherwise the smallest one from Alissonerdx, or one with 4 bits or more if the SSD reads 7 GB/s or more. Unfinished downloads are left out, and the log names the file. With other files than ours, leave `trunk` on auto; `quality`, `bits` and `min_bits` change nothing, because their bits are fixed. [Which weights?](../weights.md) |
 | `ram_gb` | 0 | 0 to 10000 | GB of RAM for the experts, the 96% of the model of which every step reads only the parts it needs. They are kept for the next clip. 0: what is free, minus a tenth (at least 6 GB) and room for the pictures, up to what the clip can use: about 105 to 120 GB with the defaults, up to about 260 GB with `min_bits` 4. A number you enter is not limited, except by the free RAM. If ComfyUI closes while it loads, enter fewer GB here |
 | `trunk` ᴬ | auto | auto | The 4% of the model outside the experts. auto: from the model file |
 | `trunk_layers` ᴬ | -1 | -1 to 40 | How many of these 40 layers stay on the card; the others wait in RAM. -1: as many as fit. Fewer: room for larger clips, but slower steps |
@@ -76,7 +76,7 @@ For fewer steps than 16, see [8 steps](../workflows/lora-8-steps.md) and [6 step
 | `lora_name` | — | installed files | A file from `models/loras` or `models/magi2/loras`. It costs less than 0.5 s per step. If a LoRA names its own strengths, such as our [LoRA for the sound](../workflows/lora-8-steps.md#a-lora-for-the-sound), they are filled in when you choose it. What you typed stays |
 | `strength_model` | 1 | -100 to 100 | How strongly it works. 0 switches it off, unless `sound_strength` is a number |
 | `skip_layers` ᴬ | empty | text | Layers of the model, 0 to 39, that this LoRA leaves unchanged, such as `0,1,38,39` or `0-1,38-39`. `38:0.5` gives layer 38 half of the strength. `auto` leaves out the layers known to do harm: 0 and 1 in Alissonerdx's DMD2 v3 and v4, none in other files. The report names them |
-| `first_step` ᴬ | 1 | 1 to 10000 | The LoRA works from this step on. The steps before it run without it and are as long as in a clip of 16 steps. Only the scheduler *simple* changes the length of the steps |
+| `first_step` ᴬ | 1 | 1 to 10000 | The LoRA works from this step on. The steps before it run without it and are as long as in a clip of 16 steps, unless a LoRA for few steps, such as v3 or Ludicrous, works there already. Only the scheduler *simple* changes the length of the steps |
 | `last_step` ᴬ | 10000 | 1 to 10000 | The LoRA works up to this step. 10000: to the end |
 | `sound_strength` ᴬ | same | same, or -100 to 100 | How strongly the LoRA changes the sound: voices, noises, music. same: as `strength_model`. Sound good, picture too harsh: lower `strength_model` and write the old number here. With `strength_model` 0, it works on the sound alone. The picture can still change a little, because the model makes both together. Experts always use `strength_model` |
 | `start_percent` ᴬ | 0 | 0 to 1 | Where in the steps the LoRA begins, for any number of steps. 0: at the first. 0.75: at step 4 of 4, or 7 of 8. The steps keep their length |
@@ -415,7 +415,7 @@ Makes new speech and noises for a finished video. The model sees a small copy of
 | `fps` | 12.5 | 0.01 to 1000 | Only for a video that comes as frames. Connect `fps` of *Decode* |
 | `longest_side` ᴬ | 448 | 16 to 16,384, steps of 16 | The longer side, in pixels, of the pictures that the model sees. Lower needs less memory |
 | `model_fps` ᴬ | 12.5 | 12.5, 25 | Frames per second that it sees. 25: for fast action, takes longer |
-| `quality` ᴬ | balanced | fast, balanced, best | As in *Sampler* |
+| `quality` ᴬ | balanced | fast, balanced, best, full | As in *Sampler* |
 | `strength` | 1 | 0.05 to 1 | How much of the sound is made again. 1: everything, without the old sound. To keep the words and their timing, try 0.6. All `steps` are made, whatever it says |
 | `model` | — | wire | From *Load Model*, also through *Load LoRA* |
 | `positive` | — | wire | From *Text Encode*: what one sees and hears, spoken words in quotation marks. Several prompts give one track each |
@@ -504,7 +504,7 @@ Shows several pictures and passes on the one you click. The nodes behind it wait
 
 Shows how long a clip will take on your PC, before you press Run.
 
-Press *Measure this PC* once: it takes about 10 s, the first time longer. Before that, the estimate is a rough guess. There is none yet for Alissonerdx's 4-bit file.
+Press *Measure this PC* once: it takes about 10 s, the first time longer. Before that, the estimate is a rough guess.
 
 Put the node in front of the sampler: model, prompt and latent go through it unchanged. Without wires, it finds the sampler in the workflow by itself.
 
@@ -528,7 +528,7 @@ Makes the clip, picture and sound together. It works like ComfyUI's *KSampler*, 
 | `sampler_name` ᴬ | euler | ComfyUI's list | euler is the model's own. uni_pc, res_multistep and dpmpp_2m also use the steps before, in the same time. heun and others compute the model twice per step |
 | `scheduler` ᴬ | simple | ComfyUI's list | How the noise falls. simple is the model's own |
 | `denoise` ᴬ | 1 | 0 to 1 | 1 makes a new clip. Lower keeps more of the clip in `latent_image`. The number of steps stays the same |
-| `quality` | balanced | fast, balanced, best | Average bits per expert weight. *fast* 1.4, *balanced* 1.58, *best* 2.25. The first of 16 steps takes 1. *best* reads 40% more |
+| `quality` | balanced | fast, balanced, best, full | Average bits per expert weight. *fast* 1.4, *balanced* 1.58, *best* 2.25. The first of 16 steps takes 1. *best* reads 40% more. *full*: 4 in every step, reads 2.5 times as much, for an SSD with 7 GB/s or more |
 | `model` | — | wire | From *Load Model* or *Load LoRA* |
 | `positive` | — | wire | The encoded prompt; for several clips, all prompts |
 | `latent_image` | — | wire | From *Empty Latent*, or a clip to change |
@@ -659,7 +659,7 @@ ComfyUI makes the noise, so a seed gives another clip than in *MAGI-2 Home Sampl
 |---|---|---|---|
 | `model` | — | wire | From *Load Model* or *Load LoRA* |
 | `text_encoder` | — | installed files | What `CLIP` uses, for ComfyUI's *CLIP Text Encode* |
-| `quality` | balanced | fast, balanced, best | As in *MAGI-2 Home Sampler* |
+| `quality` | balanced | fast, balanced, best, full | As in *MAGI-2 Home Sampler* |
 | `bits` ᴬ | auto | text | As in *MAGI-2 Home Sampler (Advanced)* |
 | `audio_shift` ᴬ | 3 | 0.01 to 1000, steps of 0.1 | higher: more steps at high noise, for the sound |
 | `ref_latents` | — | wire | From *Encode References* |

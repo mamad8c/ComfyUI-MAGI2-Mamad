@@ -186,10 +186,10 @@ def check_files(graph, found):
         for one in found.get("generations") or [found]:
             name, trunk = one.get("files") or (None, None)
             name, trunk = [v if isinstance(v, str) else None for v in (name, trunk)]
-            automatic, lost = name == N.AUTO, None
+            automatic, lost, reads = name == N.AUTO, None, (one.get("pc") or {}).get("ssd_gb_s")
             if automatic:
-                name = N._best(models)[0] or N.MODEL
-            elif name and (other := N._instead(name)):               # the sampler does the same, and says so
+                name = N._best(models, reads)[0] or N.MODEL
+            elif name and (other := N._instead(name, reads)):               # the sampler does the same, and says so
                 lost, name, trunk = _base(name), other, N.AUTO
             if (name, trunk) in seen:
                 continue
@@ -199,8 +199,8 @@ def check_files(graph, found):
             if lost:
                 item["note"] = f"Instead of {lost}, which is not installed."
             if automatic and item["state"] == "ready":
-                item["note"] = "Selected automatically: " + ("the only weights installed." if len(models) == 1 else "the smallest installed, so it is read fastest."
-                                                             if form == "fixed" else "made for these nodes, so 'quality' and 'bits' work.")
+                item["note"] = "Selected automatically: " + ("the only weights installed." if len(models) == 1 else "made for these nodes, so 'quality' and 'bits' work." if form != "fixed"
+                                                             else "the smallest installed, so it is read fastest." if name == N._best(models, N.ANY)[0] else "4 bits or more, and your SSD is fast enough for them.")
             elif automatic and item["state"] == "missing":
                 item.update(any=True, note="Any weights for MAGI-2 will do. 'Load Model' offers those that fit your SSD.")
             split = form == "1bit" or (not form and "experts_1bit" in _base(name).lower())

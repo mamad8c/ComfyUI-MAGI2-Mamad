@@ -28,7 +28,8 @@ NAME, WINDOWS = "ComfyUI-MAGI2-Mamad", os.name == "nt"
 REPO = "https://github.com/mamad8c/" + NAME
 ZIP = REPO + "/archive/refs/heads/main.zip"
 COMFY = "https://github.com/comfyanonymous/ComfyUI"
-WHOLE = {"mix": 134, "qtip": 158, "ours": 338}                       # GB on the drive with all other files. The smallest first: engine/download.py proposes it
+WHOLE = {"mix": 134, "qtip": 158, "w4a8": 295, "ours": 338}          # GB on the drive with all other files. The smallest first: engine/download.py proposes it, or w4a8 where the drive is fast and large enough
+FAST = 6.5                                                           # GB/s, as there
 PACKAGES = 9                                                         # GB of ComfyUI with PyTorch
 NOTE = ".installed.json"                                             # what we unpacked: path -> SHA-256
 NEEDS = {**{name: name for name in ("numpy", "safetensors", "einops", "scipy", "psutil", "aiohttp", "av")}, "PIL": "Pillow"}      # module -> package. PyTorch belongs to ComfyUI
@@ -526,6 +527,8 @@ def check(folder):
         print(f"Weights   {', '.join(has)} fit, with everything else")
     else:
         notes.append(f"The smallest weights need {WHOLE['mix'] + PACKAGES} GB with everything else.")
+    if speed and speed >= FAST and WHOLE["w4a8"] + PACKAGES <= m["free"]:
+        print("Choose    --weights w4a8: 4 bits, the best picture. This drive is fast enough for them")
     if speed and speed < 2 and (m["ram"] or 0) + m["gb"] < 150:
         notes.append("The drive is slow for this. More RAM or a local NVMe SSD makes clips much faster.")
     print("\n" + ("\n".join(notes) if notes else "This machine is right for MAGI-2."))
@@ -649,7 +652,7 @@ def advice(has):
 
 
 def options(arguments=None):
-    p = argparse.ArgumentParser(description="Installs or updates the MAGI-2 nodes in ComfyUI, then downloads the weights.", epilog="These go to download.py: --weights mix, qtip or ours, --folder FOLDER, --lora.")
+    p = argparse.ArgumentParser(description="Installs or updates the MAGI-2 nodes in ComfyUI, then downloads the weights.", epilog="These go to download.py: --weights mix, w4a8 (4 bits), qtip or ours, --folder FOLDER, --lora.")
     p.add_argument("--comfyui", help="ComfyUI's folder")
     p.add_argument("--python", help="the Python that runs ComfyUI")
     p.add_argument("--dry-run", action="store_true", help="only show what would happen")

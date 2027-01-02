@@ -1,6 +1,6 @@
 Shows how long a clip will take on your PC, before you press Run.
 
-Press *Measure this PC* once: it takes about 10 s, the first time longer. Before that, the estimate is a rough guess. There is none yet for Alissonerdx's 4-bit file.
+Press *Measure this PC* once: it takes about 10 s, the first time longer. Before that, the estimate is a rough guess.
 
 Put the node in front of the sampler: model, prompt and latent go through it unchanged. Without wires, it finds the sampler in the workflow by itself.
 

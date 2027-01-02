@@ -192,7 +192,7 @@ def write(real, version):
     for name, path, flow, api in flows():
         for x in flow["nodes"]:
             if x["type"] == "MarkdownNote" and NOTE.search(x["widgets_values"][0]):
-                text = NOTE.sub(f"Needs version {needed(api, since)[0]} of these nodes", x["widgets_values"][0])
+                text = NOTE.sub(f"Needs version {LATER.get(name, needed(api, since)[0])} of these nodes", x["widgets_values"][0])
                 if text != x["widgets_values"][0]:
                     x["widgets_values"][0] = text
                     path.write_text(json.dumps(flow, indent=1, ensure_ascii=False), "utf-8")

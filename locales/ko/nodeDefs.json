@@ -654,7 +654,7 @@
     "tooltip": "'MAGI-2 Home Load Model' 또는 'MAGI-2 Home Load LoRA'에서 옵니다."
    },
    "quality": {
-    "tooltip": "모델이 가중치 하나에 쓰는 비트 수. 많을수록 디테일이 깨끗하고 느립니다. fast: 1.4. balanced: 1.58. best: 2.25, SSD에서 40% 더 읽습니다. QTIP처럼 비트 수가 고정된 가중치는 그대로입니다."
+    "tooltip": "모델이 가중치 하나에 쓰는 비트 수. 많을수록 디테일이 깨끗하고 느립니다. fast: 1.4. balanced: 1.58. best: 2.25, SSD에서 40% 더 읽습니다. full: 모든 스텝에서 4, 2.5배 읽습니다. QTIP처럼 비트 수가 고정된 가중치는 그대로입니다."
    },
    "ref_latents": {
     "tooltip": "'MAGI-2 Home Encode References'에서 옵니다. 'MAGI-2 Home Text Encode'에도 같은 레퍼런스를 연결하세요. 배치의 모든 클립이 함께 씁니다."
@@ -691,7 +691,7 @@
     "tooltip": "내 프롬프트. 'MAGI-2 Home Text Encode'에서 옵니다."
    },
    "quality": {
-    "tooltip": "모델이 가중치 하나에 쓰는 비트 수. 많을수록 디테일이 깨끗하고 느립니다. fast: 1.4. balanced: 1.58. best: 2.25, SSD에서 40% 더 읽습니다. QTIP처럼 비트 수가 고정된 가중치는 그대로입니다."
+    "tooltip": "모델이 가중치 하나에 쓰는 비트 수. 많을수록 디테일이 깨끗하고 느립니다. fast: 1.4. balanced: 1.58. best: 2.25, SSD에서 40% 더 읽습니다. full: 모든 스텝에서 4, 2.5배 읽습니다. QTIP처럼 비트 수가 고정된 가중치는 그대로입니다."
    },
    "ref_latents": {
     "tooltip": "'MAGI-2 Home Encode References'에서 옵니다. 'MAGI-2 Home Text Encode'에도 같은 레퍼런스를 연결하세요. 배치의 모든 클립이 함께 씁니다."
@@ -752,7 +752,7 @@
     "tooltip": "내 프롬프트. 'MAGI-2 Home Text Encode'에서 옵니다."
    },
    "quality": {
-    "tooltip": "모델이 가중치 하나에 쓰는 비트 수. 많을수록 디테일이 깨끗하고 느립니다. fast: 1.4. balanced: 1.58. best: 2.25, SSD에서 40% 더 읽습니다. QTIP처럼 비트 수가 고정된 가중치는 그대로입니다."
+    "tooltip": "모델이 가중치 하나에 쓰는 비트 수. 많을수록 디테일이 깨끗하고 느립니다. fast: 1.4. balanced: 1.58. best: 2.25, SSD에서 40% 더 읽습니다. full: 모든 스텝에서 4, 2.5배 읽습니다. QTIP처럼 비트 수가 고정된 가중치는 그대로입니다."
    },
    "ref_latents": {
     "tooltip": "'MAGI-2 Home Encode References'에서 옵니다. 'MAGI-2 Home Text Encode'에도 같은 레퍼런스를 연결하세요. 배치의 모든 클립이 함께 씁니다."
@@ -1277,7 +1277,7 @@
     "tooltip": "내 프롬프트. 'MAGI-2 Home Text Encode'에서 옵니다."
    },
    "quality": {
-    "tooltip": "모델이 가중치 하나에 쓰는 비트 수. 많을수록 디테일이 깨끗하고 느립니다. fast: 1.4. balanced: 1.58. best: 2.25, SSD에서 40% 더 읽습니다. QTIP처럼 비트 수가 고정된 가중치는 그대로입니다."
+    "tooltip": "모델이 가중치 하나에 쓰는 비트 수. 많을수록 디테일이 깨끗하고 느립니다. fast: 1.4. balanced: 1.58. best: 2.25, SSD에서 40% 더 읽습니다. full: 모든 스텝에서 4, 2.5배 읽습니다. QTIP처럼 비트 수가 고정된 가중치는 그대로입니다."
    },
    "ref_latents": {
     "tooltip": "'MAGI-2 Home Encode References'에서 옵니다. 'MAGI-2 Home Text Encode'에도 같은 레퍼런스를 연결하세요. 배치의 모든 클립이 함께 씁니다."
@@ -1344,7 +1344,7 @@
     "tooltip": "내 프롬프트. 'MAGI-2 Home Text Encode'에서 옵니다."
    },
    "quality": {
-    "tooltip": "모델이 가중치 하나에 쓰는 비트 수. 많을수록 디테일이 깨끗하고 느립니다. fast: 1.4. balanced: 1.58. best: 2.25, SSD에서 40% 더 읽습니다. QTIP처럼 비트 수가 고정된 가중치는 그대로입니다."
+    "tooltip": "모델이 가중치 하나에 쓰는 비트 수. 많을수록 디테일이 깨끗하고 느립니다. fast: 1.4. balanced: 1.58. best: 2.25, SSD에서 40% 더 읽습니다. full: 모든 스텝에서 4, 2.5배 읽습니다. QTIP처럼 비트 수가 고정된 가중치는 그대로입니다."
    },
    "ref_latents": {
     "tooltip": "'MAGI-2 Home Encode References'에서 옵니다. 'MAGI-2 Home Text Encode'에도 같은 레퍼런스를 연결하세요. 배치의 모든 클립이 함께 씁니다."
@@ -1409,7 +1409,7 @@
     "tooltip": "LoRA가 스텝의 어디에서 끝나는지. 1: 마지막 스텝 뒤. 0.75: 4스텝 중 3 뒤, 또는 8스텝 중 6 뒤. LoRA 두 개를 차례로 쓰려면 두 번째의 start_percent에 이 숫자를 넣으세요."
    },
    "first_step": {
-    "tooltip": "LoRA가 이 스텝부터 작동하고, 그 전 스텝은 LoRA 없이 계산합니다. 1: 처음부터. 높을수록 움직임과 장면 전환이 LoRA 없는 모델에 가까워집니다. scheduler가 'simple'이면 앞의 스텝은 16스텝 클립에서처럼 작고, 나머지 스텝이 남은 부분을 나눕니다. 시간은 늘지 않습니다."
+    "tooltip": "LoRA가 이 스텝부터 작동하고, 그 전 스텝은 LoRA 없이 계산합니다. 1: 처음부터. 높을수록 움직임과 장면 전환이 LoRA 없는 모델에 가까워집니다. scheduler가 'simple'이면 앞의 스텝은 16스텝 클립에서처럼 작고, 나머지 스텝이 남은 부분을 나눕니다. 그 앞에서 이미 적은 스텝용 LoRA가 작동하고 있으면 모든 스텝의 크기가 그대로입니다. 시간은 늘지 않습니다."
    },
    "last_step": {
     "tooltip": "LoRA가 이 스텝까지 작동합니다. 그 후 스텝은 LoRA 없이 계산합니다. 10000: 끝까지."
@@ -1446,7 +1446,7 @@
     "tooltip": "LoRA가 스텝의 어디에서 끝나는지. 1: 마지막 스텝 뒤. 0.75: 4스텝 중 3 뒤, 또는 8스텝 중 6 뒤. LoRA 두 개를 차례로 쓰려면 두 번째의 start_percent에 이 숫자를 넣으세요."
    },
    "first_step": {
-    "tooltip": "LoRA가 이 스텝부터 작동하고, 그 전 스텝은 LoRA 없이 계산합니다. 1: 처음부터. 높을수록 움직임과 장면 전환이 LoRA 없는 모델에 가까워집니다. scheduler가 'simple'이면 앞의 스텝은 16스텝 클립에서처럼 작고, 나머지 스텝이 남은 부분을 나눕니다. 시간은 늘지 않습니다."
+    "tooltip": "LoRA가 이 스텝부터 작동하고, 그 전 스텝은 LoRA 없이 계산합니다. 1: 처음부터. 높을수록 움직임과 장면 전환이 LoRA 없는 모델에 가까워집니다. scheduler가 'simple'이면 앞의 스텝은 16스텝 클립에서처럼 작고, 나머지 스텝이 남은 부분을 나눕니다. 그 앞에서 이미 적은 스텝용 LoRA가 작동하고 있으면 모든 스텝의 크기가 그대로입니다. 시간은 늘지 않습니다."
    },
    "last_step": {
     "tooltip": "LoRA가 이 스텝까지 작동합니다. 그 후 스텝은 LoRA 없이 계산합니다. 10000: 끝까지."
@@ -1483,7 +1483,7 @@
     "tooltip": "가중치를 계속 올려 둘 VRAM의 양(GB). 많을수록 빠르지만, 너무 많으면 오류로 클립이 멈출 수 있습니다. -1: 다른 모든 것을 뺀 나머지."
    },
    "experts": {
-    "tooltip": "MAGI-2의 가중치입니다. auto: 이 노드용으로 만든 파일, 없으면 설치된 것 중 가장 작은 파일. 작은 파일은 더 빨리 읽히고, 큰 파일은 더 정밀합니다. 여러 파일로 된 가중치: 1-bit 파일을 고르거나 MAGI-2-INT4-ConvRot 또는 lf_progressive 폴더를 고르세요."
+    "tooltip": "MAGI-2의 가중치입니다. auto: 이 노드용으로 만든 파일, 없으면 설치된 것 중 가장 작은 파일. SSD가 7 GB/s 이상으로 읽으면 auto는 4비트 이상의 파일을 우선합니다. 작은 파일은 더 빨리 읽히고, 큰 파일은 더 정밀합니다. 여러 파일로 된 가중치: 1-bit 파일을 고르거나 MAGI-2-INT4-ConvRot 또는 lf_progressive 폴더를 고르세요."
    },
    "keep_experts": {
     "tooltip": "실험적. 전문가가 적을수록 SSD를 기다리는 PC에서 더 빨라지지만, 세부가 나빠질 수 있습니다. 단일 샷에 알맞습니다. 여러 샷으로 된 이야기에서는 컷이 흐려질 수 있습니다. 다른 클립을 이어 가는 클립은 50%에서 밝은 점이 생길 수 있습니다. 그런 클립에는 75% 이상을 쓰세요. half: 단계마다 가장 필요한 절반만 읽습니다. auto: 같지만 처음 두 단계는 전부 읽습니다. 75%, 50%: 더 작은 다운로드로도 됩니다."
@@ -1645,7 +1645,7 @@
     "tooltip": "'MAGI-2 Home Text Encode'에서 옵니다. 일어나는 일, 소음, 하는 말을 쓰세요."
    },
    "quality": {
-    "tooltip": "모델이 가중치 하나에 쓰는 비트 수. 많을수록 디테일이 깨끗하고 느립니다. fast: 1.4. balanced: 1.58. best: 2.25, SSD에서 40% 더 읽습니다. QTIP처럼 비트 수가 고정된 가중치는 그대로입니다."
+    "tooltip": "모델이 가중치 하나에 쓰는 비트 수. 많을수록 디테일이 깨끗하고 느립니다. fast: 1.4. balanced: 1.58. best: 2.25, SSD에서 40% 더 읽습니다. full: 모든 스텝에서 4, 2.5배 읽습니다. QTIP처럼 비트 수가 고정된 가중치는 그대로입니다."
    },
    "ref_latents": {
     "tooltip": "'MAGI-2 Home Encode References'에서 옵니다. 'MAGI-2 Home Text Encode'에도 같은 레퍼런스를 연결하세요. 배치의 모든 클립이 함께 씁니다."
@@ -2563,7 +2563,7 @@
     "tooltip": "초당 프레임 수. 모델은 12.5와 25에 맞춰 만들어졌습니다. 25는 움직임이 더 부드럽고 더 오래 걸립니다."
    },
    "quality": {
-    "tooltip": "모델이 가중치 하나에 쓰는 비트 수. 많을수록 디테일이 깨끗하고 느립니다. fast: 1.4. balanced: 1.58. best: 2.25, SSD에서 40% 더 읽습니다. QTIP처럼 비트 수가 고정된 가중치는 그대로입니다."
+    "tooltip": "모델이 가중치 하나에 쓰는 비트 수. 많을수록 디테일이 깨끗하고 느립니다. fast: 1.4. balanced: 1.58. best: 2.25, SSD에서 40% 더 읽습니다. full: 모든 스텝에서 4, 2.5배 읽습니다. QTIP처럼 비트 수가 고정된 가중치는 그대로입니다."
    },
    "seconds": {
     "tooltip": "클립의 길이. 모델이 만들 수 있는 길이로 올림합니다. 길수록 시간과 VRAM이 더 듭니다. 0: 소리 없는 정지 이미지 한 장."

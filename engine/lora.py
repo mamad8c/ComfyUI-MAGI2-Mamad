@@ -219,6 +219,17 @@ def known_harm(path):
     return (0, 1) if said or re.search(r"dmd2_v[34](?!\d)", os.path.basename(str(path)).lower()) else ()
 
 
+def few_steps(path):
+    """Whether this LoRA is made for few, long steps: DMD2 by its header, or a name that says so."""
+    name = os.path.basename(str(path or "")).lower()
+    if re.search(r"dmd|ludicrous|turbo|distil|lightning|(?<!\d)\d[-_ ]?steps?(?![a-z]|[-_ ]?\d)", name):   # not 'epoch3_step1200'
+        return True
+    try:
+        return bool(name) and "dmd" in f"{_open(str(path))[1].get('method', '')}".lower()
+    except ValueError:                                               # not there: the Run says so
+        return False
+
+
 def layer_shares(text, path=""):
     """What skip_layers says: '0-1, 38:0.5' -> ((0, 1), ((38, 0.5),)), the layers left out and those with a share of the strength. A later word counts more. path: for 'auto'."""
     found = {}
@@ -308,15 +319,15 @@ def said(specs):
     return [s.get("kinds") or float(s["strength"]) for s in specs if s["strength"] and as_one(s, specs) in (None, s)]
 
 
-def line(spec):
-    """What the report says about a LoRA whose sound or layers have a strength of their own, or None."""
+def line(spec, alone=True):
+    """What the report says about a LoRA whose sound or layers have a strength of their own, or None. alone: nothing else of this file works on the picture."""
     if not float(spec["strength"]) or not any(x in spec for x in ("kinds", "shares", "auto", "usual")):
         return None
     (picture, sound), by = strengths(spec), {}
     for i, share in spec.get("shares", ()):
         by.setdefault(share, set()).add(i)
     skip = set(spec.get("skip", ()))
-    some = [f"strength {sound:g} for the sound, beside the picture, which stays as it is without it" if spec.get("beside") else
+    some = [f"strength {sound:g} for the sound, beside the picture" + ", which stays as it is without it" * alone if spec.get("beside") else
             f"strength {picture:g} for picture and sound" if picture == sound else f"strength {picture:g} for the picture, {sound:g} for the sound"]
     some += [f"without layers {_ranges(skip)}"] if skip else ["skip_layers auto knows no harmful layers in this file"] if "auto" in spec else []
     some += [f"layers {_ranges(numbers)} at {share:g} times the strength" for share, numbers in sorted(by.items())]

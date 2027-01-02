@@ -1,23 +1,47 @@
 # Which weights?
 
-*Download* in *Load Model* proposes the smallest file with the whole model, `magi2_qtip_15_mix`: 134 GB with everything else, about 3 hours at 100 Mbit/s. The others are under *Choose other files*. If you already have one of these files, you need no other.
+*Download* in *Load Model* shows two files by Alissonerdx on top:
+
+| | 4 bits | 1.5 bits |
+|---|---|---|
+| Picture | the best | some fine detail is lost: at full size, hair and wool look slightly woven |
+| Your SSD reads | 7 GB/s or more | less |
+| Room, with everything else | 300 GB | 140 GB |
+| Download at 100 Mbit/s | 6 hours 30 min | 3 hours |
+
+4 bits are marked if your SSD is known to be fast enough and has the room. The others are under *Choose other files*. If you already have one of these files, you need no other.
 
 | File | Size | From | Choose it |
 |---|---|---|---|
-| `magi2_qtip_15_mix.safetensors` | 113 GB | [Alissonerdx](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/tree/main) | to start |
+| `magi2_w4a8_int.safetensors` | 275 GB | [Alissonerdx](https://huggingface.co/Alissonerdx/MAGI-2-ComfyUI/tree/main) | for the best picture: 4 bits for every expert |
+| `magi2_qtip_15_mix.safetensors` | 113 GB | Alissonerdx | for a slower SSD or a small disk |
 | the same with [75% or 50% of the experts](workflows/fewer-experts.md), experimental | 88 or 62 GB | cut out of Alissonerdx's file by *Download* | if your disk has no room for it. The clips differ. With 50%, faces lose detail |
-| `magi2_1-2-4bit.safetensors` | 318 GB | [Mamad8](https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit) | to set the precision yourself, from 1 to 4 bits, for clips smaller than 896×512, or to read less from the SSD per step |
+| `magi2_1-2-4bit.safetensors` | 318 GB | [Mamad8](https://huggingface.co/Mamad8/MAGI-2-experts-1-2-4-bit) | to set the precision yourself, from 1 to 4 bits, or for clips smaller than 896×512. With `quality` *full* in the sampler, every step takes 4 bits |
 | `magi2_qtip_2bit.safetensors` | 137 GB | Alissonerdx | for 2 bits everywhere |
 | [EntroPack](#entropack) | 114 to 217 GB | Alissonerdx | if you have it, or to mix sizes |
-| `magi2_w4a8_int.safetensors` | 275 GB | Alissonerdx | for 4 bits everywhere, or if you have it. It reads three times as much per step, so it needs a very fast SSD |
 | [LatentFlow](#latentflow), experimental | 123 to 272 GB | Alissonerdx | if you have it: the folder `lf_progressive` |
 | [INT4 ConvRot](https://huggingface.co/mesmertech/MAGI-2-INT4-ConvRot), experimental | 245 GB | mesmertech | if you have it: the folder with its 41 parts and index |
 
 If you already have one of the [other public files](#other-files), it loads too.
 
-`model` in *Load Model* on auto takes our file if it is there and complete, otherwise the smallest one from Alissonerdx. A name you choose always wins. Leave `trunk` on auto.
+`model` in *Load Model* on auto takes our file if it is there and complete. Otherwise it takes the smallest one, or one with 4 bits or more if the SSD reads 7 GB/s or more. A name you choose always wins. Leave `trunk` on auto.
 
 With every file but ours, use 896×512 or larger: at 640×368, small faces break.
+
+## How much longer do 4 bits take?
+
+Every step reads more than twice as much from the SSD. Minutes from Run to the MP4 with 1.5 → 4 bits, calculated for 5 seconds at 896×512 in [6 steps](workflows/lora-6-steps.md), with 64 GB of RAM:
+
+| Card | SSD 3.5 GB/s | 7 GB/s | 14 GB/s |
+|---|---|---|---|
+| RTX 5090 | 1.8 → 5.9 | 1.5 → 3.3 | 1.4 → 1.9 |
+| RTX 4090 | 2.5 → 6.2 | 2.0 → 3.6 | 1.8 → 2.4 |
+| RTX 5080 | 2.6 → 6.3 | 2.3 → 3.5 | 2.2 → 2.5 |
+| RTX 4080 | 3.3 → 6.6 | 2.9 → 4.2 | 2.8 → 3.3 |
+| RTX 3090 | 3.8 → 6.8 | 3.6 → 4.8 | 3.6 → 4.0 |
+| RTX 4060 Ti, 16 GB | 5.7 → 8.2 | 5.5 → 6.4 | 5.5 → 6.1 |
+
+In long clips the card sets the pace, and 4 bits cost little: the 30 seconds of the [main workflow](workflows/main.md) take 4.7 instead of 4.1 minutes on an RTX 5090, at 7 GB/s.
 
 ## Download
 
@@ -29,15 +53,15 @@ Without a browser, with ComfyUI's Python (on Windows with ComfyUI portable, doub
 python custom_nodes/ComfyUI-MAGI2-Mamad/download.py
 ```
 
-`--yes` doesn't ask, `--weights ours` chooses, `--help` shows the rest. If Hugging Face is blocked where you live, set `HF_ENDPOINT` to a mirror, also for ComfyUI.
+`--yes` doesn't ask, `--weights w4a8` takes 4 bits, `--help` shows the rest. If Hugging Face is blocked where you live, set `HF_ENDPOINT` to a mirror, also for ComfyUI.
 
 ### By hand
 
-Files that you have already can [stay where they are](faq.md#i-have-the-files-already-can-they-stay-where-they-are). Leave them out here. The second line can be another file of the table above.
+Files that you have already can [stay where they are](faq.md#i-have-the-files-already-can-they-stay-where-they-are). Leave them out here. The second line fetches 4 bits. For 1.5, write `magi2_qtip_15_mix.safetensors` there, or another file of the table above.
 
 ```bash
 cd models
-hf download Alissonerdx/MAGI-2-ComfyUI magi2_qtip_15_mix.safetensors --local-dir diffusion_models
+hf download Alissonerdx/MAGI-2-ComfyUI magi2_w4a8_int.safetensors --local-dir diffusion_models
 hf download Alissonerdx/MAGI-2-ComfyUI qwen3.5_27b_w4a8_int.safetensors --local-dir text_encoders
 curl -L --create-dirs -o vae/wan2.2_vae.safetensors https://huggingface.co/Comfy-Org/Wan-2.2/resolve/main/split_files/vae/wan2.2_vae.safetensors
 curl -L --create-dirs -o magi2/ear_vae.pyt https://huggingface.co/earlab/EAR_VAE/resolve/main/pretrained_weight/ear_vae_44k.pyt
@@ -45,7 +69,7 @@ curl -L --create-dirs -o magi2/ear_vae.pyt https://huggingface.co/earlab/EAR_VAE
 
 | File | Size | What it does |
 |---|---|---|
-| `magi2_qtip_15_mix` | 113 GB | MAGI-2. Put it on your fastest SSD; a link works |
+| `magi2_w4a8_int` | 275 GB | MAGI-2. Put it on your fastest SSD; a link works |
 | `qwen3.5_27b_w4a8_int` | 18.3 GB | reads the prompt |
 | `wan2.2_vae` | 1.4 GB | makes the pictures |
 | `ear_vae.pyt` | 0.6 GB | makes the sound |
@@ -139,9 +163,9 @@ The trunk is `magi2_lf_non_moe_w6a8.safetensors` (20 GB, counted above) or `magi
 
 | | Our file | QTIP | 4-bit file |
 |---|---|---|---|
-| Bits per expert weight | 1.58 on average, chosen for every expert and step | 2 for all, or 1.5 and 2 in the Mix | 4 for all |
+| Bits per expert weight | 1.58 on average, chosen for every expert and step. 4 for all with `quality` *full* | 2 for all, or 1.5 and 2 in the Mix | 4 for all |
 | `quality`, `bits`, `min_bits` | work | change nothing | change nothing |
-| Read per step, with 32 GB of RAM | 80 to 90 GB | 114 GB, Mix 102 GB | 250 GB |
+| Read per step, with 32 GB of RAM | 80 to 90 GB, with *full* about 220 GB (calculated) | 114 GB, Mix 102 GB | 250 GB |
 | 5 seconds at 896×512 on an RTX 4090 with 61 GB of RAM | 3 min 45 s | 4 min 32 s | — |
 | The same on an RTX 5090 limited to 24 GB, with 32 GB of RAM | 2 min 11 s | — | 5 min 31 s |
 

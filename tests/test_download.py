@@ -167,10 +167,14 @@ try:
     D.FILES.update(REAL); free = {}
     D._disk = lambda folder: next((d, f) for d, f in free.items() if folder.startswith(d))
     root = str(home / "pc"); kinds = "diffusion_models", "text_encoders", "vae", "loras", "magi2"
-    pc = lambda *have, more=(), **k: dict(have=set(have), broken=set(), folders={kind: [f"{root}/{kind}", *(more if kind == "diffusion_models" else ())] for kind in kinds})
-    for space in 900, 341, 160, 135:                                 # the smallest one, however much room there is
+    pc = lambda *have, more=(), speed=None, **k: dict(have=set(have), broken=set(), speed=lambda folder: speed, folders={kind: [f"{root}/{kind}", *(more if kind == "diffusion_models" else ())] for kind in kinds})
+    for space, speed in ((900, 7.2), (297, 6.5), (296, 20), (900, 6.4), (900, None), (900, 0)):      # 4 bits, if there is room and the SSD is fast. Both are on top
+        free[root] = space * 10**9; plan, got = D.survey(pc(speed=speed)); assert got["weights"] == ("w4a8" if space != 296 and (speed or 0) >= 6.5 else "mix") and got["lack"] == 0 and len(plan) == 4, (space, speed, got["weights"])
+        assert [(c["key"], c["fits"]) for c in got["choices"] if c["top"]] == [("w4a8", space != 296), ("mix", True)] == [(c["key"], c["fits"]) for c in got["choices"][:2]]
+    asked_for = []; D.survey({**pc("weights"), "speed": asked_for.append}); D.survey({**pc(), "speed": asked_for.append}, weights="w4a8"); D.survey({**pc(), "speed": asked_for.append}); assert asked_for == [f"{root}/diffusion_models"]      # the SSD is tested only for the choice
+    for space in 900, 341, 160, 135:                                 # an SSD whose speed nobody knows: the smallest one, however much room there is
         free[root] = space * 10**9; plan, got = D.survey(pc()); assert got["weights"] == "mix" and got["lack"] == 0 and len(plan) == 4, (space, got["weights"], got["lack"])
-    assert got["why"].startswith("The smallest one with all experts.") and got["need"] == 113111058024 + 18253926187 + 1409400960 + 591453838 and [c["key"] for c in got["choices"] if c["fits"]] == ["mix", "mix_75", "mix_50"]
+    assert got["why"] == "By Alissonerdx. Some fine detail is lost." and got["need"] == 113111058024 + 18253926187 + 1409400960 + 591453838 and [c["key"] for c in got["choices"] if c["fits"]] == ["mix", "mix_75", "mix_50"]
     free[root] = 100 * 10**9; _, got = D.survey(pc()); assert got["weights"] == "mix" and got["why"] == "Not enough space: 100 GB free. Free 34.9 GB more, or choose smaller weights.", got["why"]          # half of the experts fits
     free[root] = 200 * 10**9; _, got = D.survey(pc(), weights="ours"); assert "or choose smaller weights" in got["why"] and got["lack"] > 0
     _, got = D.survey(pc(), weights="ours_2bit"); assert got["lack"] and [f["name"] for f in got["files"]][:3] == ["magi2_experts_1bit.safetensors", "magi2_experts_2bit.safetensors", "magi2_trunk_int8.safetensors"]
@@ -196,7 +200,7 @@ try:
         assert offered() == extra, (key, offered())
     for key in ("old_50", "mix_50", "old_75", "old_100"): os.unlink(f"{root}/diffusion_models/{REAL[key].name}")
     for wrong in (dict(weights="../x"), dict(weights="https://example.com/x"), dict(where=7), dict(where=-1), dict(where="/etc")): fails(lambda: D.survey(pc(), **wrong), "not on the list")
-    print("the smallest weights first, others on request; only keys of the list")
+    print("4 bits on a fast SSD, otherwise the smallest weights; others on request; only keys of the list")
 
     # ---- another drive, when this one is full
     X = importlib.import_module("magi2_pack.engine.drives"); full, other = home / "full", home / "other"; lists = {"diffusion_models": [str(full / "diffusion_models")]}

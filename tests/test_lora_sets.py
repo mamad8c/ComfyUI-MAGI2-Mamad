@@ -129,7 +129,7 @@ assert say(specs, levels) == ["three.safetensors: strength 0.8 for the picture, 
 other = [dict(specs[0], kinds=(.4, 1.)), *specs[1:]]
 assert say(other, levels)[:2] == ["three.safetensors (set 1): strength 0.4 for the picture, 1 for the sound; layers 9 at 0.5 times the strength.", steps_of[0]] and len(say(other, levels)) == 6 and len(L.said(other)) == 3
 both = [*(dict(s, beside=True, kinds=(0., 1.)) for s in plain), *(dict(s, kinds=(.8, 0.)) for s in plain)]              # 'beside the picture' with a strength for the picture too
-assert L.said(both) == [(0., 1.), (.8, 0.)] and len([x for x in say(both, levels) if "strength" in x]) == 2 and L.said([*style, *plain, dict(plain[0], strength=0.)]) == [.3, 1.]
+assert L.said(both) == [(0., 1.), (.8, 0.)] and len([x for x in say(both, levels) if ": strength " in x]) == 2 and say(both, levels)[-1].endswith(": strength_model 0.8 changes the picture too. For the sound alone, set it to 0.") and L.said([*style, *plain, dict(plain[0], strength=0.)]) == [.3, 1.]
 warned = lambda some, levels: [str(x) for x in when.lines(when.placed(some, levels), levels) if isinstance(x, Changed)]
 assert not warned(plain, schedule(2)[0]) and not warned(plain, schedule(8)[0][5:]) and len(warned(plain[:1], schedule(8)[0][5:])) == 1, warned(plain, schedule(8)[0][5:])
 

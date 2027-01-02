@@ -19,9 +19,10 @@ export function say(text, ...values) {
   return values.length ? found.replace(/\{(\d+)\}/g, (all, i) => i in values ? values[i] : all) : found;
 }
 
-/** A text that Python wrote. Its numbers are the values, and it is looked up sentence by sentence: HEARD in locales/words.py. All of it, or it stays English. */
+/** A text that Python wrote, looked up sentence by sentence: HEARD in locales/words.py. Its numbers are the values, if it isn't there with them. All of it, or it stays English. */
 say.heard = text => {
-  const all = String(text ?? "").split(/(?<=\.) (?=[A-Z])/).map(sentence => {
+  const all = String(text ?? "").split(/(?<=\.) (?=[A-Z]|\d+%)/).map(sentence => {
+    if (Object.hasOwn(words, sentence) && words[sentence]) return words[sentence];
     const values = [], key = sentence.replace(/\d+(?:\.\d+)*/g, v => `{${values.push(v) - 1}}`);
     return Object.hasOwn(words, key) && words[key] ? words[key].replace(/\{(\d+)\}/g, (as, i) => values[i] ?? as) : null;
   });

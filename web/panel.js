@@ -134,7 +134,7 @@ const CLIP = [
   ["seconds", say("Length"), say("s"), "number", say("0: one still picture.")],
   ["fps", say("Frames per second"), "", "number", say("The model was made for 12.5 and 25.")],
   ["steps", say("Steps"), "", "number", say("The model is made for 16.")],
-  ["bits", say("Bits per weight"), "", "text", say("More: cleaner details, slower. fast: 1.4, balanced: 1.58, best: 2.25.")],
+  ["bits", say("Bits per weight"), "", "text", say("More: cleaner details, slower. fast: 1.4, balanced: 1.58, best: 2.25, full: 4.")],
   ["clips", say("Clips at once"), "", "number", say("More at once: longer until the first is done, less time per clip.")],
 ];
 const PC = [

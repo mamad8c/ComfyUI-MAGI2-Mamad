@@ -1,6 +1,6 @@
 """A LoRA 'beside the picture' in whole clips without a card: the picture is the one without it to the last bit and the sound is another, with Small Steps, given pictures and sound, several clips, other samplers, a full card,
 Shortcuts, other generations beside it, after a stop and after 'Take it now'. Without a LoRA of its own the second sound is the first. The same for a LoRA that works on MAGI-2's own sound in its steps.
-python tests/test_second_sound_clips.py FOLDER [WAY ...], as for test_session.py. WAY: only these of `ways`"""
+python tests/test_second_sound_clips.py FOLDER [WAY ...], as for test_session.py. WAY: only these of `ways`, or 'rest' for what comes after them. Several at once share the work"""
 import os, sys, tempfile
 HERE = os.path.dirname(os.path.abspath(__file__))
 code = open(os.path.join(HERE, "test_small.py"), encoding="utf-8").read().split("\nwant, given = ")[0]                 # its stand-ins
@@ -118,6 +118,10 @@ for spare_ in (int(32e9), int(2e9)):                                  # the clip
             Y.load = load_
             assert same(twin, without) and equal(twin[1], without[1]), (name, full, "without a LoRA it is not the own sound")
         print(f"{name}: the picture is the same, the sound is new{' where none was given' if kept else ''}")
+
+if sys.argv[2:] and "rest" not in sys.argv[2:]:
+    home.session.close()
+    sys.exit()
 
 late = [*usual, dict(beside(), first=4)]                              # from step 4 on
 without, _ = run(usual)

@@ -6,7 +6,7 @@ GAIN = .05                                                                    # 
 RAM = {32: 26, 64: 58, 96: 90, 128: 122, 192: 186, 256: 250}                 # GB in the PC: what is usually free of it
 SSD = 7, 12
 CARDS = "RTX 5070 Ti", "RTX 3090", "RTX 5080", "RTX 4090", "RTX 5090", "RTX PRO 6000"
-WEIGHTS = {"ours": ("ours", "Weights: 1, 2 and 4 bits"), "qtip15": ("mix", "Weights: QTIP Mix, 1.58 bits"), "qtip": ("qtip", "Weights: QTIP, 2 bits")}       # as in estimate.ONE: (as in download.FILES, its words). The 4-bit file has no estimate yet
+WEIGHTS = {"ours": ("ours", "Weights: 1, 2 and 4 bits"), "qtip15": ("mix", "Weights: QTIP Mix, 1.58 bits"), "qtip": ("qtip", "Weights: QTIP, 2 bits"), "w4a8": ("w4a8", "Weights: 4 bits")}       # as in estimate.ONE: (as in download.FILES, its words)
 NOTHING = dict(ram="More RAM", ssd="A faster or second SSD", card="Another card", weights="Other weights")
 LOADER = dict(ram_gb=0, trunk_layers=-1, card_gb=-1, piece_tokens=0, waiting_tokens=-1, trunk_from_ssd="auto", read_ahead="auto")      # 'Load Model' plans these itself
 

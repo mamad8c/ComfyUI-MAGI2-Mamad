@@ -55,6 +55,13 @@ def test_the_older_sampler():
     assert values(N.find(g)) == [640, 384, 4, 12.5, 9, 1.4, 3]
 
 
+def test_full_is_four_bits_in_every_step():
+    g = graph(); g["4"]["inputs"].update(quality="full", bits="auto")
+    f = N.find(g)
+    assert f["request"]["quality"] == "full" and f["request"]["bits"] is None and f["clip"]["bits"] == {"value": 4, "from": "full"}
+    assert N._bits("full") == ("full", "auto") and N._bits("4") == (None, "4") and N._bits("2.25") == ("best", "auto")          # 4 typed: fewer bits in the first step
+
+
 def test_ksampler():
     g = graph(_5={"class_type": "MAGI2HomeForKSampler", "inputs": {"model": ["1", 0], "text_encoder": "x", "quality": "balanced", "bits": "2.0"}}, _6={"class_type": "CLIPTextEncode", "inputs": {"clip": ["5", 1], "text": "Rain."}})
     g["4"] = {"class_type": "KSampler", "inputs": {"model": ["5", 0], "positive": ["6", 0], "negative": ["6", 0], "latent_image": ["3", 0], "steps": 16, "cfg": 1., "sampler_name": "heun", "denoise": 1.}}

@@ -223,7 +223,7 @@
 "**To make one again:** its seed in *Sampler*, and 1 in *How many pictures*.": "**한 장만 다시 만들기:** *Sampler*에 그 시드를, *How many pictures*에 1을 넣으세요.",
 "**Size:** up to 4096×4096.": "**크기:** 4096×4096까지.",
 "**Clearer small writing in the background:** `steps` 16, and `strength_model` 0 in *Load LoRA*. Takes 235 s.": "**배경의 작은 글씨를 더 또렷하게:** `steps`는 16, *Load LoRA*의 `strength_model`은 0으로 하세요. 235초 걸립니다.",
-"**Cleaner wool and hair at full size:** choose *EntroPack 3.4* (213 GB) in *Load Model* if you have it. *QTIP Mix* (113 GB) makes them look slightly woven.": "**실제 크기에서 털실과 머리카락을 더 깨끗하게:** *EntroPack 3.4*(213 GB)가 있으면 *Load Model*에서 고르세요. *QTIP Mix*(113 GB)로는 살짝 직물처럼 보입니다.",
+"**Cleaner wool and hair at full size:** choose a file with 4 bits in *Load Model*, or *EntroPack 3.4* (213 GB). *QTIP Mix* (113 GB) makes them look slightly woven.": "**실제 크기에서 털실과 머리카락을 더 깨끗하게:** *Load Model*에서 4비트 파일이나 *EntroPack 3.4*(213 GB)를 고르세요. *QTIP Mix*(113 GB)로는 살짝 직물처럼 보입니다.",
 "It makes 5 seconds with sound at 896×512.": "896×512, 5초, 소리 있는 클립을 만듭니다.",
 "*Choose Quality* sets the steps and the LoRA. Its menu shows how long your clip takes on this PC:": "*Choose Quality*가 스텝과 LoRA를 정합니다. 메뉴에 이 PC에서 클립이 걸리는 시간이 나옵니다:",
 "- **Fast**: 8 steps, the first 6 smaller. A little softer": "- **Fast**: 8스텝, 처음 6스텝은 더 작게. 조금 더 부드러움",

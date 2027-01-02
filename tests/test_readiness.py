@@ -122,7 +122,7 @@ class Readiness(unittest.TestCase):
         row = rows(self.check(g))[N.MODEL]
         self.assertEqual(row["state"], "alternative")
         self.assertIn(a, row["note"])
-        with patch.object(N, "_instead", lambda name: a if name == N.MODEL else None):      # the sampler takes the installed one by itself: test_find.py
+        with patch.object(N, "_instead", lambda name, reads=None: a if name == N.MODEL else None):      # the sampler takes the installed one by itself: test_find.py
             result = self.check(g)
         self.assertNotIn(N.MODEL, rows(result))
         self.assertIn(f"Instead of {N.MODEL}", rows(result)[a]["note"])
@@ -198,6 +198,7 @@ class Readiness(unittest.TestCase):
     def test_lora_and_text_alternative(self):
         self.install()
         g = workflow("lora_8_steps")
+        g["6"]["inputs"]["model"] = g.pop("12")["inputs"]["model"]                                 # without the LoRA for the sound
         path = file(self.root / "magi2" / "loras" / LORA)
         g["5"]["inputs"]["lora_name"] = str(Path("magi2") / LORA)
         self.assertIsNone(self.check(g)["ready"])

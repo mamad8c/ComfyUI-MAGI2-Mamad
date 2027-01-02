@@ -41,6 +41,8 @@ export const el = (tag, props = {}, ...inside) => {
 const link = (text, page) => el("a", { textContent: text, href: `https://mamad8c.github.io/ComfyUI-MAGI2-Mamad/${page}`, target: "_blank", rel: "noopener", style: "color:inherit;text-decoration:underline" });
 const gb = bytes => bytes < .95e9 ? Math.round(bytes / 1e6) + " MB" : (bytes >= 99.5e9 ? Math.round(bytes / 1e9) : (bytes / 1e9).toFixed(1)) + " GB";
 const time = s => s >= 3600 ? say`${Math.floor(s / 3600)} h ${Math.floor(s % 3600 / 60)} min left` : s >= 90 ? say`${Math.round(s / 60)} min left` : say`${Math.round(s)} s left`;
+const named = c => c.fits ? `${gb(c.size)}: ${say.heard(c.says)}` : say`${gb(c.size)}: ${say.heard(c.says)} (too large)`;
+let groups = 0;                                                      // every panel has buttons of its own
 const nodes = graph => (graph?.nodes ?? []).flatMap(n => [n, ...(n.subgraph ? nodes(n.subgraph) : [])]);
 
 const needsLora = n => LORAS.includes(n.comfyClass) || n.comfyClass === "MAGI2HomeQuality" && n.widgets?.find(w => w.name === "quality")?.value !== "Best";
@@ -188,16 +190,17 @@ class Files {
     const begun = (a.files ?? []).reduce((n, f) => n + f.begun, 0), other = !a.missing || !this.name && a.have.includes("weights") && a.weights;
     const weights = a.weights && a.choices.length || !this.name && this.open ? el("select", { title: say("Which weights"), onchange: e => this.set("weights", e.target.value || null) },
       ...(a.weights ? [] : [el("option", { value: "", textContent: say("Choose weights"), selected: true })]),
-      ...(a.choices ?? []).map(c => el("option", { value: c.key, selected: c.key === a.weights, textContent: c.fits ? `${gb(c.size)}: ${c.says}` : say`${gb(c.size)}: ${c.says} (too large)` }))) : null;
+      ...(a.choices ?? []).map(c => el("option", { value: c.key, selected: c.key === a.weights, textContent: named(c) }))) : null;
     const folder = a.weights && a.folders?.length > 1 ? el("select", { title: say("Where the weights go. Your fastest SSD is best"), onchange: e => this.set("where", Number(e.target.value)) },
       ...a.folders.map((f, i) => el("option", { value: i, selected: i === a.where, textContent: f }))) : null;
     const lora = this.name || a.have?.includes("lora") ? null : el("label", {}, el("input", { type: "checkbox", checked: this.wish().lora, onchange: e => this.set("lora", e.target.checked) }), say`LoRA for 8 instead of 16 steps, ${gb(a.lora?.size ?? 0)}`);
     const choose = [weights, a.why ? el("p", { className: a.lack ? "bad" : "soft", textContent: say.heard(a.why) }) : null,
       weights ? el("p", { className: "soft" }, say("One file of weights is enough."), " ", link(say("Which weights?"), "weights.html"), " · ", link(say("Questions"), "faq.html#files")) : null];
     const simple = !this.name && a.missing && !other && !a.lack && !!a.weights && files.length > 0;       // the usual start: one button, and the choice behind "Choose other files"
+    const top = simple && !begun ? a.choices.filter(c => c.top) : [], group = `magi2_weights_${++groups}`;
     return [
       el("b", { textContent: other ? say("Download weights") : begun ? say("Download not finished") : a.offer || say("Files are missing") }),
-      ...simple ? [] : choose,
+      ...simple ? top.map(c => el("label", {}, el("input", { type: "radio", name: group, checked: c.key === a.weights, disabled: !c.fits, onchange: () => this.set("weights", c.key) }), named(c))) : choose,
       a.missing && !a.lack && need > 20e9 ? el("p", { className: "soft", textContent: say`About ${Math.max(1, Math.round(need * 8 / 1e8 / 1800)) / 2} hours at 100 Mbit/s.` }) : null,
       !this.name && !other && !a.lack && files.length > 1 ? el("p", { className: "soft", textContent: say("Download fetches them all, also those of the red nodes.") }) : null,
       folder,

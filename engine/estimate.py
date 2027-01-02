@@ -634,7 +634,7 @@ def request(model, positive=None, latent=None, negative=None, sigmas=None, sampl
         clip["small"] = [(one.steps, one.scale) for one in (some if isinstance(some, (list, tuple)) else [some])]
     loras = [lora(str(x["path"]), x.get("strength", 1.), x.get("skip", ()), mine(x)) for x in model.get("loras") or ()]
     if any(loras):
-        clip["loras"] = [{**x, **{k: spec[k] for k in ("first", "last", "noise", "most", "on_own", "kinds", "beside") if k in spec}} for x, spec in zip(loras, model["loras"]) if x]
+        clip["loras"] = [{**x, **{k: spec[k] for k in ("path", "first", "last", "noise", "most", "on_own", "kinds", "beside") if k in spec}} for x, spec in zip(loras, model["loras"]) if x]
         clip.setdefault("short", when.short_steps(model["loras"]))
     if clip.get("bits") == "auto":
         del clip["bits"]
@@ -1275,8 +1275,6 @@ def estimate(request, files=None, where=None, held=0.):
     first = files[0] if files else None
     for one in (*several, c):
         one.one = one.one if one.weights else first and one_size(first[0] if isinstance(first, (list, tuple)) else first, one.fixed) or None      # weights: another file is tried. Otherwise the file that is really there counts
-    if c.one and c.one["bits"] == 4 and "latentflow" not in c.one:                          # no clip with the 4-bit file has been timed
-        raise S.SetupError("No time estimate for this weights file yet. You can still press Run.")
     where = where or folder()
     past = [] if typed.get("card") else _finished(where)
     seen, pc = read_pc(typed, files, where, held, past[-1] if past else None)

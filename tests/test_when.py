@@ -27,7 +27,15 @@ for n in range(2, 16):
 # how many steps are short
 count = when.short_steps
 assert [count(x) for x in ((), None, [spec()], [spec(5)], [spec(5, 4)], [spec(None, 4)], [spec(5, None, 0)])] == [0, 0, 0, 4, 0, 0, 0]
-assert count([spec(5), spec()]) == 4 and count([spec(5), spec(3)]) == 4            # a style from step 1 does not help with long steps
+def named(name):
+    return lambda first=None, last=None, strength=1., **more: dict(spec(first, last, strength, name), **more)
+style, other, v3, ludicrous = map(named, ("style", "other", "magi2_dmd2_v3_4-6step_WIP_g0042", "magi2_ludicrous_preview_lora_bf16"))
+assert count([v3(5)]) == count([v3(5), style()]) == count([spec(5), spec(3)]) == 4                 # a style from step 1 does not help with long steps
+assert count([ludicrous(1, 6), other(6)]) == count([other(6), ludicrous()]) == count([ludicrous(None, 3), ludicrous(3)]) == 0         # a LoRA for few steps is there already
+assert count([ludicrous(None, 3), v3(3, 6), other(5)]) == count([style(None, 3), style(3)]) == count([v3(), v3(5)]) == 0             # several in turn, or the same file
+assert count([ludicrous(None, 3), other(6)]) == count([ludicrous(2), other(6)]) == count([ludicrous(None, None, 0.), other(6)]) == count([ludicrous(kinds=(0., 1.)), other(6)]) == 5
+early, late_ = v3(noise=(1., .9), set="a."), v3(noise=(.9, 0.), set="b.")                          # a file with a set for each part of the clip: together they are everywhere
+assert count([early, late_, other(6)]) == 0 and count([early, other(6)]) == count([late_, other(6)]) == 5
 assert count([spec(None, 4, .4), spec(5, None, .8)]) == 0                          # one hands over to the other
 assert when.length_note(10, 4).startswith("Steps 1 to 4 are as long as in a clip of 16 steps") and when.length_note(8, 1).startswith("Step 1 is")
 assert when.length_note(16, 4) is when.length_note(8, 0) is when.length_note(4, 4) is None
@@ -87,11 +95,17 @@ assert least([spec(5)], levels, typed=True) == [1] * 10 and least([], steps.sche
 
 # the report
 say = lambda some, levels: [(isinstance(x, report.Changed), str(x)) for x in when.lines(some, levels)]
-assert say([spec(5), spec(), spec(3, None, 0), spec(1, 10)], levels) == [(False, "a.safetensors: steps 5 to 10 of 10.")] and say([spec(10)], levels) == [(False, "a.safetensors: only step 10 of 10.")]
+assert say([spec(5), style(), spec(3, None, 0), other(1, 10)], levels) == [(False, "a.safetensors: steps 5 to 10 of 10.")] and say([spec(10)], levels) == [(False, "a.safetensors: only step 10 of 10.")]
 assert say([spec(9)], steps.schedule(8)[0]) == [(True, "a.safetensors: not used, because it starts at step 9, and this sampler makes 8.")]
 assert say([spec(5, 4)], levels) == [(True, "a.safetensors: not used, because last_step 4 comes before first_step 5.")]
 assert say(when.behind([spec(None, 4)], 4), steps.schedule(6)[0]) == [(True, "a.safetensors: not used, because it ends before this sampler starts.")]
 assert say(passes[:1], [*between, 0.]) == [(False, "a.safetensors: steps 5 to 10 of 10.")]
+assert say([spec(1, 3), spec(3), style()], levels) == [(False, x) for x in ("a.safetensors: steps 1 to 3 of 10.", "a.safetensors: steps 3 to 10 of 10.", "a.safetensors: works twice in step 3, so its strengths add up there.")]
+assert say([spec(), spec(5)], levels)[-1] == (False, "a.safetensors: works twice in steps 5 to 10, so its strengths add up there.") and len(say([spec(1, 4), spec(5)], levels)) == 2
+picture, sound = spec(None, None, .5), dict(spec(), kinds=(0., 1.), beside=True)                   # beside the picture, but not only
+assert say([sound, dict(picture, kinds=(.5, 0.))], levels) == [(False, "a.safetensors: " + x) for x in ("strength 1 for the sound, beside the picture.", "strength 0.5 for the picture, 0 for the sound.",
+    "strength_model 0.5 changes the picture too. For the sound alone, set it to 0.")]
+assert say([sound, style()], levels) == [(False, "a.safetensors: strength 1 for the sound, beside the picture, which stays as it is without it.")]
 
 # the estimate knows the short steps
 assert near(estimate.noise_levels(10, short=4), levels) and near(estimate.noise_levels(8), steps.schedule(8)[0])

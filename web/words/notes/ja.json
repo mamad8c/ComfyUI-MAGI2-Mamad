@@ -223,7 +223,7 @@
 "**To make one again:** its seed in *Sampler*, and 1 in *How many pictures*.": "**1 枚だけもう一度作る：** そのシードを *Sampler* に、1 を *How many pictures* に入れます。",
 "**Size:** up to 4096×4096.": "**サイズ：** 4096×4096 まで。",
 "**Clearer small writing in the background:** `steps` 16, and `strength_model` 0 in *Load LoRA*. Takes 235 s.": "**背景の小さな文字をもっとはっきり：** `steps` を 16、*Load LoRA* の `strength_model` を 0 にします。235 秒かかります。",
-"**Cleaner wool and hair at full size:** choose *EntroPack 3.4* (213 GB) in *Load Model* if you have it. *QTIP Mix* (113 GB) makes them look slightly woven.": "**原寸で毛糸や髪をもっときれいに：** *EntroPack 3.4*（213 GB）があれば、*Load Model* で選びます。*QTIP Mix*（113 GB）では、少し織物のように見えます。",
+"**Cleaner wool and hair at full size:** choose a file with 4 bits in *Load Model*, or *EntroPack 3.4* (213 GB). *QTIP Mix* (113 GB) makes them look slightly woven.": "**原寸で毛糸や髪をもっときれいに：** *Load Model* で 4 ビットのファイルか *EntroPack 3.4*（213 GB）を選びます。*QTIP Mix*（113 GB）では、少し織物のように見えます。",
 "It makes 5 seconds with sound at 896×512.": "896×512、5 秒、音つきのクリップを作ります。",
 "*Choose Quality* sets the steps and the LoRA. Its menu shows how long your clip takes on this PC:": "*Choose Quality* がステップと LoRA を決めます。メニューに、この PC でクリップにかかる時間が出ます：",
 "- **Fast**: 8 steps, the first 6 smaller. A little softer": "- **Fast**：8 ステップ、最初の 6 つは小さめ。少しやわらかい",

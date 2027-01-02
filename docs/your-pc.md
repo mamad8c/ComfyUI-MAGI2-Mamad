@@ -17,6 +17,7 @@ The rest of your PC:
 | You have | What to do |
 |---|---|
 | 16 or 24 GB of RAM | Close the browser and other large programs. [More](#less-than-32-gb-of-ram) |
+| an SSD with 7 GB/s or more, and 300 GB free | Take the weights with [4 bits](weights.md): more fine detail |
 | a slow SSD: the [report](reference/report.md) shows how long the card waited for it | Take 8 steps, or make several clips in one run. [More](#a-slow-ssd) |
 | less than 140 GB free on the SSD | Press *Download* in *Load Model*: if another drive has room, it offers that one. [Which weights?](weights.md) |
 | a card with 8 GB | Close other programs that use the card before you press Run. If they take 1.5 GB, no clip fits, by calculation |
@@ -78,7 +79,7 @@ With 32 GB of RAM, every step reads 80 to 90 GB of experts, the parts of the mod
 What helps:
 
 1. Look in the BIOS whether the slot of your NVMe SSD runs at x4. It costs nothing, and raised 1.7 GB/s to 3.3 on one PC with an RTX 5090.
-2. Move `magi2_1-2-4bit.safetensors` to your fastest SSD and leave a link in `models/diffusion_models`.
+2. Move the weights, such as `magi2_1-2-4bit.safetensors`, to your fastest SSD and leave a link in `models/diffusion_models`. If you took 4 bits, [1.5 bits](weights.md) read less than half as much.
 3. Take [8 steps](workflows/lora-8-steps.md) instead of 16. The clip reads less in all.
 4. Make [several clips in one run](workflows/several-clips.md). They share the reading: four took 2 min 11 s each at 3.5 GB/s.
 5. Add RAM. It holds experts, so fewer are read.
@@ -122,9 +123,9 @@ The [report](reference/report.md) says what was chosen. To choose yourself, use 
 
 [From an empty machine to the open page](without-a-card.md): one command. `python3 installer.py --check` measures card, driver, RAM and drive in 30 seconds and installs nothing.
 
-Check these before you download 134 GB:
+Check these before you download 134 GB or more:
 
-- **SSD:** ask for a local NVMe SSD.
+- **SSD:** ask for a local NVMe SSD. If it reads 7 GB/s or more, take [4 bits](weights.md): add `--weights w4a8`.
 - **RAM:** the limit of the container counts, not the RAM of the machine. The nodes stay below it.
 - **Driver:** 580 or newer. You cannot change it from inside a container.
 - **Processors:** if you may use fewer than the report shows under "Threads", set `OMP_NUM_THREADS` to that number before you start ComfyUI.

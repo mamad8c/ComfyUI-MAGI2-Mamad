@@ -1,5 +1,24 @@
 # Changelog
 
+## 2.9.14
+
+**New**
+
+- *Download* in *Load Model* shows two files on top: 4 bits, the best picture, for an SSD with 7 GB/s or more, and 1.5 bits for a slower SSD or a small disk. [Which weights?](weights.md)
+- `quality` has one more choice, *full*: with our own file, every step takes 4 bits. By calculation, it reads 2.5 times as much as *balanced*
+
+**Better**
+
+- `model` on auto takes a file with 4 bits or more instead of a smaller one, if both are there and the SSD reads 7 GB/s or more. The same seed then gives another clip: to keep the old one, choose the smaller file by name
+- *Time Estimate* knows Alissonerdx's file with 4 bits
+- Lines with numbers, such as *Weights: QTIP, 2 bits*, are in your language. Until now they stayed English
+- `installer.py --check` says whether the drive is fast enough for 4 bits
+- The report says if the same LoRA file works twice in a step, and if a LoRA for the sound also changes the picture
+
+**Fixed**
+
+- A second LoRA that starts later no longer changes the steps before it, if a LoRA for few steps, such as MAGI-2-Ludicrous, works in them already
+
 ## 2.9.13
 
 **New**

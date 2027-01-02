@@ -741,7 +741,7 @@ def gpu_seconds(tokens):
 
 
 LEAST = 1.4                                                        # with 1.25 after the first step, a person in the background turned into another
-QUALITY = {"fast": LEAST, "balanced": 1.58, "best": 2.25}                         # bits per weight
+QUALITY = {"fast": LEAST, "balanced": 1.58, "best": 2.25, "full": 4.}             # bits per weight
 
 
 def few_bits(steps):
@@ -809,6 +809,8 @@ def least_bits(wish, levels, loras, typed=False, shift=SHIFT):
 def choose_bits(tokens, disk, kept_gb, quality, slow, levels, rise=False, clips=1):
     """The same on every PC, so that a seed gives the same clip; only rise adds what the SSD can bring while the card works. levels: the video's noise levels. 1 bit in the first step if it hardly moves the clip, then the same number in all others. A plan with few bits early and many at the
     end looked better by calculation, but in a finished clip it broke the movement of a body."""
+    if quality == "full":                                                               # also in the first step
+        return [QUALITY["full"]] * (len(levels) - 1)
     bits = max(QUALITY[quality], precision.free(kept_gb, disk, slow * clips * gpu_seconds(tokens))) if rise else QUALITY[quality]
     n = next(i for i, level in enumerate(levels) if level != levels[0])                 # with cfg, two passes share the first level
     return [1. if levels[n] > .97 else bits] * n + [bits] * (len(levels) - 1 - n)

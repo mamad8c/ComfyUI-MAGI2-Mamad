@@ -1,4 +1,5 @@
 """The four nodes: Load Model, Text Encode, Sampler, Decode. Loading this file opens no model and does not touch the card."""
+import contextlib
 import logging
 import os
 import re
@@ -265,9 +266,25 @@ def _lacks_third(name, path):
     return path.is_file() and isinstance(files := _sources(name, path), list) and files[2] is None
 
 
-def _best(found):
-    """(the name that auto takes, what 'Load Model' says about those it left out, or ""). This pack's models come first, followed by fixed-weight models in size order. Those that run since 2.9.0 come after them, and files with a part of the experts last: an old workflow keeps its model.
-    Ours without the third file come after every complete model."""
+def _reads(files, now=False):
+    """GB/s that the SSD gives for these files, as people see it: tried for a few seconds, then remembered. now: also while a clip runs, which is for its own weights. 0: not known."""
+    from .engine import settings as S
+    index = dict(files=files, gb=0.)                                 # read in order, like all files with the same bits for every expert
+    try:
+        if not now and not S.speed_known(index):
+            from .nodes_estimate import _running
+            if _running():
+                return 0.
+        return S.shown(index, S.disk_speed(index))
+    except Exception as e:                                           # it only helps to choose
+        log.debug("The speed of %s could not be measured: %r", files, e)
+        return 0.
+
+
+def _best(found, reads=None):
+    """(the name that auto takes, what 'Load Model' says about those it left out, or ""). This pack's models come first, followed by fixed-weight models in size order, but one with 4 bits or more before the smaller ones if the SSD is fast enough for it.
+    Those that run since 2.9.0 come after them, and files with a part of the experts last: an old workflow keeps its model. Ours without the third file come after every complete model.
+    reads: GB/s of the SSD, typed by the user. 0: tested if it isn't known. None: that too, but not while a clip runs."""
     from .engine.one_size import is_since_290
     def size(name):
         path = found[name]
@@ -285,6 +302,23 @@ def _best(found):
             _since[path] = big, 2 if CUT.match(name) else is_since_290(path)
         return _since[path][1], big
 
+    def finer(name, others):
+        """The smallest one with 4 bits or more, if the SSD reads it in the time that 4 bits take at FAST GB/s. Otherwise `name`."""
+        four, slow = download.FILES["w4a8"].size, ""
+        for more in others:
+            if order(more)[0] == 2 or not .9 * four <= size(more) < float("inf"):
+                continue
+            if more == name:
+                break
+            if _fault(more, found[more]):
+                left.extend({more} - set(left))
+                continue
+            speed = reads or _reads([str(f) for f in (found[more].iterdir() if found[more].is_dir() else [found[more]])], reads is not None)
+            if speed * four >= download.FAST * size(more):
+                return more, ""
+            slow = slow or (f"; left out: {more}, because the SSD reads only {speed:.1f} GB/s" if speed else "")
+        return name, slow
+
     def told():
         return (f"; unfinished or not readable: {', '.join(left)}" if left else "") + (f"; left out: {two}, because {Path(partners(found[two])[2]).name} is not there" if two else "")
 
@@ -294,12 +328,16 @@ def _best(found):
     left, two = [], None                                             # two: our weights without the third file, so at most 2 bits
     for fixed in (False, True):
         some = [name for name in found if _fixed_weights(found[name]) == fixed]
-        for name in sorted(some, key=order) if fixed else some:
+        some = sorted(some, key=order) if fixed else some
+        for name in some:
             if two and size(name) == float("inf"):
                 break
             if _fault(name, found[name]):
                 left.append(name)
-            elif fixed or not _lacks_third(name, found[name]):
+            elif fixed:
+                name, slow = finer(name, some)
+                return name, told() + slow
+            elif not _lacks_third(name, found[name]):
                 return name, told()
             else:
                 two = two or name
@@ -309,9 +347,12 @@ def _best(found):
     return left[0], ""                                               # all are unfinished: the first one says what is wrong with it
 
 
-def _files(experts, trunk):
-    """(paths of the three experts files, path of the trunk). In the file with the whole model, all four are the same."""
-    paths = _path("experts", experts)
+ANY = 1e-9                                                           # for _best(), if it only matters that there is one: nothing is tested
+
+
+def _files(experts, trunk, reads=None):
+    """(paths of the three experts files, path of the trunk). In the file with the whole model, all four are the same. reads: see _best()."""
+    paths = _path("experts", experts, reads)
     if trunk != AUTO:
         return paths, _path("trunk", trunk)
     if isinstance(paths, list) and paths[0] == paths[1]:
@@ -326,22 +367,22 @@ def _listed(name, found):
     return name if name in found else next((n for n in found if _plain(n) == _plain(name)), None) or next((n for n in found if _plain(n).rsplit("/", 1)[-1] == leaf), None)
 
 
-def _instead(experts):
+def _instead(experts, reads=None):
     """The model that takes the place of one that is not installed, such as that of somebody else's workflow, or None: what auto would take, if it is complete."""
     found = _found("experts")
     if experts in (AUTO, None) or _listed(experts, found):
         return None
-    name = _best(found)[0]
+    name = _best(found, reads)[0]
     return name if name and not _fault(name, found[name]) else None
 
 
-def _path(kind, name):
+def _path(kind, name, reads=None):
     """Only what _found() lists: a name from a workflow file is never used as a path. For the experts, the paths of the three
     files, or three times the file with the whole model."""
     import folder_paths
     found = _found(kind)
     if kind == "experts" and name == AUTO:
-        name = _best(found)[0] or download.FILES["mix"].name        # what Download proposes
+        name = _best(found, reads)[0] or download.FILES["mix"].name        # what Download proposes
     name = _listed(name, found) or name
     if name not in found:
         folders = folder_paths.get_folder_paths("diffusion_models")      # the first may be the older name, models/unet
@@ -482,8 +523,21 @@ def _places(kind):
     return [p for p in some if Path(p).name not in ("unet", "clip") and not p.startswith(output)] or some                # their older names
 
 
+def _drive_reads(folder):
+    """GB/s of the drive of a folder, tried with the largest model that lies there already. None: there is none with 2 GB."""
+    import folder_paths
+    drive, best = download._disk(folder)[0], (2e9, "")
+    for kind in ("diffusion_models", "checkpoints", "text_encoders"):
+        for name in _ask({f"ComfyUI's list of {kind}": lambda kind=kind: folder_paths.get_filename_list(kind)})[0] or ():
+            path = folder_paths.get_full_path(kind, name)
+            with contextlib.suppress(OSError):
+                at = os.stat(path or "")
+                best = max(best, (at.st_size, path)) if at.st_dev == drive else best
+    return _reads([best[1]]) if best[1] else None
+
+
 def installed():
-    """For engine/download.py. have: which kinds of files are there. broken: paths of files with empty parts. folders: where each kind may go, the usual place first."""
+    """For engine/download.py. have: which kinds of files are there. broken: paths of files with empty parts. folders: where each kind may go, the usual place first. speed: GB/s of a folder's drive, or None."""
     import folder_paths
 
     def path(kind, name):
@@ -511,7 +565,7 @@ def installed():
     from .engine.preview import tiny_decoder
     if tiny_decoder():
         have.add("preview")
-    return dict(have=have, broken=broken, folders={**{kind: _places(kind) for kind in ("diffusion_models", "text_encoders", "vae", "loras", "vae_approx")}, "magi2": [str(p) for p in reversed(_roots())]})
+    return dict(have=have, broken=broken, folders={**{kind: _places(kind) for kind in ("diffusion_models", "text_encoders", "vae", "loras", "vae_approx")}, "magi2": [str(p) for p in reversed(_roots())]}, speed=_drive_reads)
 
 
 def listed(kind):
@@ -685,7 +739,7 @@ class MAGI2HomeLoadModel:
     @classmethod
     def INPUT_TYPES(cls):
         return {"required": {
-            "experts": (*_names("experts"), {"default": AUTO, "display_name": "model", "tooltip": f"The weights of MAGI-2. auto: the file made for these nodes, otherwise the smallest one installed. Smaller files are read faster, larger ones are more precise. Weights in several files: choose the 1-bit file, or the folder of {CONVROT_NAME} or lf_progressive."}),
+            "experts": (*_names("experts"), {"default": AUTO, "display_name": "model", "tooltip": f"The weights of MAGI-2. auto: the file made for these nodes, otherwise the smallest one installed. If the SSD reads 7 GB/s or more, auto prefers a file with 4 bits or more. Smaller files are read faster, larger ones are more precise. Weights in several files: choose the 1-bit file, or the folder of {CONVROT_NAME} or lf_progressive."}),
             "trunk": (*_names("trunk"), {"default": AUTO, "advanced": True, "tooltip": "The 4% of the model that every step uses in full. auto finds it. Only choose a file for weights that come without it."}),
             "ram_gb": ("INT", {"display_name": "ram_gb (0: auto)", "default": 0, "min": 0, "max": 10000, "tooltip": "GB of RAM that hold weights, so that less is read from the SSD. More is faster. 0: chosen for the clip, within max_ram_gb. To limit the RAM, use max_ram_gb: it counts everything."}),
             "trunk_layers": ("INT", {"display_name": "trunk_layers (-1: auto)", "default": -1, "min": -1, "max": 40, "advanced": True, "tooltip": "How many of the trunk's 40 layers stay on the card; the others wait in RAM. Fewer: room for larger clips, slower steps. -1: as many as fit."}),
@@ -720,7 +774,7 @@ class MAGI2HomeLoadModel:
             return str(e)
         try:
             if experts is not None:                                  # None: a wire
-                _files(_instead(experts) or experts, AUTO)
+                _files(_instead(experts, ANY) or experts, AUTO, ANY)
         except (RuntimeError, FileNotFoundError) as e:
             return str(e)
         return True
@@ -729,20 +783,21 @@ class MAGI2HomeLoadModel:
     def IS_CHANGED(cls, experts=None, trunk=AUTO, **settings):
         """ComfyUI keeps what load() gave. With auto, a new or deleted file can change it. Only a checksum: ComfyUI saves this value in every clip, and a path often holds the user's name."""
         try:
-            other = _instead(experts)
-            return f"{hash(str(_files(other or experts, AUTO if other else trunk))) & (1 << 64) - 1:016x}" if experts and (other or AUTO in (experts, trunk)) else ""
+            reads = settings.get("ssd_gb_s") or 0
+            other = _instead(experts, reads)
+            return f"{hash(str(_files(other or experts, AUTO if other else trunk, reads))) & (1 << 64) - 1:016x}" if experts and (other or AUTO in (experts, trunk)) else ""
         except (RuntimeError, FileNotFoundError):                    # load() says it
             return ""
 
     def load(self, experts, trunk, ram_gb, trunk_layers, card_gb=-1., ssd_gb_s=0., read_ahead="auto", retries=3, unload_models=True, self_test=True, keep_timings=True, keep_free_gb=1., min_bits="auto",
              piece_tokens=0, waiting_tokens=-1, trunk_from_ssd="auto", keep_ram=True, resume=True, max_ram_gb=0, keep_experts="all", top_k="8"):
         from .engine.settings import by_hand
-        other = _instead(experts)
+        other = _instead(experts, ssd_gb_s)
         if other:
             from .engine.settings import changed
             changed(f"Model: {other}, because {experts} is not installed. The same seed gives another clip with it.")
             experts, trunk = other, AUTO
-        name, others = _best(_found("experts")) if experts == AUTO else (experts, "")
+        name, others = _best(_found("experts"), ssd_gb_s) if experts == AUTO else (experts, "")
         weights = f"Model file: {name}" + (f" (chosen by auto{others})" if experts == AUTO else "")
         experts, trunk = _files(name or AUTO, trunk)
         return (dict(experts=experts, trunk=trunk, weights=weights, ram_gb=ram_gb or None, trunk_layers=None if trunk_layers < 0 else trunk_layers, card_gb=None if card_gb < 0 else card_gb,
@@ -844,7 +899,7 @@ class MAGI2HomeLoadLoRA:
             "skip_layers": ("STRING", {"advanced": True, "default": "", "tooltip": "Layers, 0 to 39, that the LoRA leaves unchanged, such as 0,1 or 0-1,38-39. 38:0.5 gives layer 38 half of the strength. "
                                        "auto: 0 and 1 for Alissonerdx's DMD2 v3 and v4, which gives a cleaner picture, none for other files. Empty: none."}),
             "first_step": ("INT", {"advanced": True, "default": 1, "min": 1, "max": 10000, "tooltip": "The LoRA works from this step on; the steps before run without it. 1: from the start. Higher: movements and hard cuts stay closer to the model without the LoRA. "
-                                   "With the scheduler 'simple', the steps before it are as small as in a clip of 16 steps, and the others share the rest. Costs no time."}),
+                                   "With the scheduler 'simple', the steps before it are as small as in a clip of 16 steps, and the others share the rest. If a LoRA for few steps already works there, all steps keep their size. Costs no time."}),
             "last_step": ("INT", {"display_name": "last_step (10000: end)", "advanced": True, "default": 10000, "min": 1, "max": 10000, "tooltip": "The LoRA works up to this step. The steps after it run without it. 10000: to the end."}),
             "sound_strength": ("STRING", {"advanced": True, "default": "same", "tooltip": "How strongly the LoRA changes the sound: voices, noises, music. same: as strength_model. "
                                           "Or a number of its own: to soften only the picture, lower strength_model and write here the number it had before."}),
@@ -942,8 +997,8 @@ class MAGI2HomeSampler:
             "fps": ("FLOAT", {"default": 12.5, "min": 0.01, "max": 1000.0, "step": 0.05, "round": 0.001, "tooltip": "Frames per second. The model was made for 12.5 and 25. 25 moves more smoothly and takes longer."}),
             "steps": ("INT", {"default": 16, "min": 1, "max": 10000, "tooltip": "More steps: cleaner picture and movements, and proportionally more time. 16 is what the model is made for; 8 with a LoRA for few steps. Not used if sigmas is connected."}),
             "seed": ("INT", {"default": 42, "min": 0, "max": 0xffffffffffffffff, "control_after_generate": True, "tooltip": SEED}),
-            "quality": (["fast", "balanced", "best"], {"default": "balanced", "tooltip": "How many bits per weight the model uses. More: cleaner details, slower. fast: 1.4. "
-                                                                                        "balanced: 1.58. best: 2.25, reads 40% more from the SSD. Weights with fixed bits, such as QTIP, stay as they are."}),
+            "quality": (["fast", "balanced", "best", "full"], {"default": "balanced", "tooltip": "How many bits per weight the model uses. More: cleaner details, slower. fast: 1.4. "
+                                                                                        "balanced: 1.58. best: 2.25, reads 40% more from the SSD. full: 4 in every step, reads 2.5 times as much. Weights with fixed bits, such as QTIP, stay as they are."}),
             "bits": ("STRING", {"default": "auto", "advanced": True, "tooltip": "Your own precision instead of quality: a number from 1 to 4, or a plan for all steps such as 1*1+2.25*15. More: cleaner and slower. auto: as quality says. "
                                                                        "rise: more than quality where the SSD is fast enough; the same seed then gives another clip on another PC."}),
             "video_shift": ("FLOAT", {"default": 7.0, "min": 0.01, "max": 1000.0, "step": 0.1, "advanced": True, "tooltip": "Higher: more of the steps go into composition and movement, fewer into fine detail. Costs no time."}),

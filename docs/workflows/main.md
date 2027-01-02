@@ -8,7 +8,7 @@ Made with this workflow in 4 min 33 s on an RTX 5090. [Settings](../../samples/R
 
 **In *Templates*:** *MAGI-2 Main workflow*, or the file `magi2_home_main.json`
 
-**You need** an NVIDIA card with 12 GB or more, 24 GB of RAM and 140 GB on an SSD. [Other weights](../weights.md)
+**You need** an NVIDIA card with 12 GB or more, 24 GB of RAM and 140 GB on an SSD, or 300 GB for [4 bits](../weights.md).
 
 ## Steps
 
@@ -21,16 +21,16 @@ Made with this workflow in 4 min 33 s on an RTX 5090. [Settings](../../samples/R
 
 Estimates of [*Time Estimate*](time-estimate.md) for a PC with 64 GB of RAM and an SSD at 7 GB/s, from Run to the MP4:
 
-| Card | 8 seconds | 30 seconds |
-|---|---|---|
-| RTX 5090 | 1 min 30 s | 4 min |
-| RTX 4090 | 1 min 55 s | 5 min 20 s |
-| RTX 5080 | 2 min 10 s | 8 min |
-| RTX 5070 Ti | 2 min 30 s | 9 min |
-| RTX 4080 | 2 min 50 s | 11 min |
-| RTX 3090 | 3 min 25 s | 12 min |
-| RTX 4060 Ti, 16 GB | 5 min | 22 min |
-| RTX 3060, 12 GB | 9 min | with nothing else on the card |
+| Card | 8 seconds | 30 seconds | 30 seconds with [4 bits](../weights.md) |
+|---|---|---|---|
+| RTX 5090 | 1 min 30 s | 4 min | 4 min 40 s |
+| RTX 4090 | 1 min 55 s | 5 min 20 s | 6 min 20 s |
+| RTX 5080 | 2 min 10 s | 8 min | 9 min |
+| RTX 5070 Ti | 2 min 30 s | 9 min | 10 min |
+| RTX 4080 | 2 min 50 s | 11 min | 12 min |
+| RTX 3090 | 3 min 25 s | 12 min | 13 min |
+| RTX 4060 Ti, 16 GB | 5 min | 22 min | 25 min |
+| RTX 3060, 12 GB | 9 min | with nothing else on the card | too long for the card |
 
 [Measured times](../results.md#clips)
 

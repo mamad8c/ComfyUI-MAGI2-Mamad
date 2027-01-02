@@ -430,7 +430,7 @@
    "outputs": [],
    "properties": {},
    "widgets_values": [
-    "**4 pictures of 2048×2048 in one run**, each with its own seed: 42, 43, 44 and 45. 135 s on an RTX 5090 with 94 GB of RAM.\n\n**How many:** more at once take less time each, because they share the reading from the SSD.\n\n**To make one again:** its seed in *Sampler*, and 1 in *How many pictures*.\n\n**Size:** up to 4096×4096.\n\n**Clearer small writing in the background:** `steps` 16, and `strength_model` 0 in *Load LoRA*. Takes 235 s.\n\n**Cleaner wool and hair at full size:** choose *EntroPack 3.4* (213 GB) in *Load Model* if you have it. *QTIP Mix* (113 GB) makes them look slightly woven.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.9.12 of these nodes or newer."
+    "**4 pictures of 2048×2048 in one run**, each with its own seed: 42, 43, 44 and 45. 135 s on an RTX 5090 with 94 GB of RAM.\n\n**How many:** more at once take less time each, because they share the reading from the SSD.\n\n**To make one again:** its seed in *Sampler*, and 1 in *How many pictures*.\n\n**Size:** up to 4096×4096.\n\n**Clearer small writing in the background:** `steps` 16, and `strength_model` 0 in *Load LoRA*. Takes 235 s.\n\n**Cleaner wool and hair at full size:** choose a file with 4 bits in *Load Model*, or *EntroPack 3.4* (213 GB). *QTIP Mix* (113 GB) makes them look slightly woven.\n\nFiles are missing? Press *Download* in *Load Model*.\n\nNeeds version 2.9.12 of these nodes or newer."
    ],
    "title": "Note"
   }

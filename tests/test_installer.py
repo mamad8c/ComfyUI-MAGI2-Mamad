@@ -204,7 +204,17 @@ with contextlib.redirect_stdout(io.StringIO()) as out:
 
 # the sizes that --check names are those of engine/download.py
 pack = types.ModuleType("magi2_pack"); pack.__path__ = [str(ROOT)]; sys.modules["magi2_pack"] = pack; D = __import__("importlib").import_module("magi2_pack.engine.download")
-assert I.WHOLE == {key: round(sum(D.FILES[f].size for f in (*D.WEIGHTS[key][0], *D.ALWAYS, "lora", D.PREVIEW)) / 1e9) for key in I.WHOLE} and [next(iter(I.WHOLE))] == [key for key, w in D.WEIGHTS.items() if w[2]], I.WHOLE
+assert I.WHOLE == {key: round(sum(D.FILES[f].size for f in (*D.WEIGHTS[key][0], *D.ALWAYS, "lora", D.PREVIEW)) / 1e9) for key in I.WHOLE} and ["w4a8", next(iter(I.WHOLE))] == [key for key, w in D.WEIGHTS.items() if w[2]] and I.FAST == D.FAST, I.WHOLE
+
+# --check names the 4 bits where the drive is fast and large enough
+def said(free, speed):
+    old = I.machine, I.drive_speed
+    I.machine, I.drive_speed = lambda folder: dict(card="NVIDIA GeForce RTX 5090", gb=32, driver="580.1", ram=64, free=free), lambda folder: speed
+    try:
+        with contextlib.redirect_stdout(io.StringIO()) as out: I.check("/")
+        return out.getvalue()
+    finally: I.machine, I.drive_speed = old
+assert "--weights w4a8" in said(400, 7.1) and "w4a8 295 GB" in said(400, 3.) and not any("--weights w4a8" in said(*x) for x in ((300, 7.1), (400, 6.), (400, None)))
 
 # ---- the notebook for Colab: three cells, right Python, options that the installer knows
 book = json.loads((ROOT / "notebooks/magi2_colab.ipynb").read_text("utf-8")); cells = ["".join(c["source"]) for c in book["cells"] if c["cell_type"] == "code"]

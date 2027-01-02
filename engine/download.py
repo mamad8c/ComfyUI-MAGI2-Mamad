@@ -118,7 +118,8 @@ finders = {}                                                         # name -> i
 before = {}                                                          # name -> what is done with the same values before its download starts
 # In the page's order: files, what the page says, whether we propose them by ourselves, and one more sentence (translated: HEARD in locales/words.py)
 WEIGHTS = {
-    "mix": (("mix",), "Alissonerdx, 1.5 and 2 bits", True, "The smallest one with all experts."),
+    "w4a8": (("w4a8",), "4 bits, best picture, for a fast SSD (7 GB/s)", True, "By Alissonerdx. On a slower SSD, a clip can take three times as long."),
+    "mix": (("mix",), "1.5 bits, for a slower SSD or a small disk", True, "By Alissonerdx. Some fine detail is lost."),
     "mix_75": (PARTS[:2], "QTIP Mix with 75% of the experts", False, "Experimental. The clip comes out differently than with all. You can add the other experts later."),
     "mix_50": (PARTS[:1], "QTIP Mix with 50% of the experts", False, "Experimental. Skin gets smoother, and eyes and hair lose detail. 75% is the smallest size that we recommend. You can add the other experts later."),
     "mix_100": (PARTS, "the other experts of QTIP Mix", False, ""),
@@ -126,8 +127,8 @@ WEIGHTS = {
     "ours": (("ours",), "ours, 1 to 4 bits", False, "1 to 4 bits: quality in the sampler sets how many. More: cleaner details, slower."),
     "qtip": (("qtip",), "Alissonerdx, 2 bits", False, ""),
     "ours_2bit": (("1bit", "2bit", "trunk"), "ours, 1 and 2 bits", False, ""),
-    "w4a8": (("w4a8",), "Alissonerdx, 4 bits, for a very fast SSD", False, ""),
 }
+FAST = 6.5                                                           # GB/s of an SSD that is sold with 7. From there on, 4 bits are our choice: a film of 30 s takes a tenth longer with them, a clip of 5 s about twice as long
 ADDED = "mix_100", "mix_old"                                         # only offered if their first file is there
 ALWAYS = "text", "vae", "sound"
 RESERVE = 1_500_000_000                                              # bytes that stay free
@@ -251,7 +252,7 @@ def _fit(keys, folders, broken, where):
 
 
 def survey(there, weights=None, where=None, lora=False, preview=False):
-    """What is missing and what we propose. there: from nodes.installed(). weights: a key of WEIGHTS, None: we choose. where: number of the folder for them.
+    """What is missing and what we propose. there: from nodes.installed(), its "speed" gives the GB/s of a folder's disk, or None. weights: a key of WEIGHTS, None: we choose. where: number of the folder for them.
     preview: also if nothing else is missing. Returns (plan, answer for the page)."""
     have, folders, broken = there["have"], {kind: some if kind == "diffusion_models" else _reachable(some) for kind, some in there["folders"].items()}, there["broken"]
     if weights not in (None, *WEIGHTS):
@@ -267,6 +268,9 @@ def survey(there, weights=None, where=None, lora=False, preview=False):
     chosen, why = weights, ""
     if not chosen and "weights" not in have:
         first = [key for key, (_, _, propose, _) in WEIGHTS.items() if propose]
+        at = next((folder for f, folder, _ in fits["w4a8"][0] if f is FILES["w4a8"]), None)
+        if fits["w4a8"][1][0] <= 0 and (at and there.get("speed", lambda folder: None)(at) or 0) < FAST:
+            first.remove("w4a8")                                     # it stays on the list, beside our choice
         started = sorted((key for key in WEIGHTS if key != "mix_old" and any(_begun(FILES[f], folder) for f in WEIGHTS[key][0] for folder in folders["diffusion_models"])), key=size)        # 50% before 75%: the rest can still be added
         chosen = next((key for key in [*started, *first] if fits[key][1][0] <= 0), first[-1])
     plan, (lack, free) = fits[chosen] if chosen else _fit(others, folders, broken, where)
@@ -283,7 +287,7 @@ def survey(there, weights=None, where=None, lora=False, preview=False):
     return plan, dict(
         missing=bool(plan), weights=chosen, why=why, lack=max(0, lack), need=sum(n for *_, n in plan), total=sum(f.size for f, *_ in plan), have=sorted(have), lora=dict(size=FILES["lora"].size, name=FILES["lora"].name),
         files=[dict(name=f.name, does=f.does, size=f.size, begun=f.size - n, folder=folder) for f, folder, n in plan], left=left,
-        choices=[dict(key=key, says=says, size=rest(key) or size(key), fits=fits[key][1][0] <= 0) for key, (_, says, *_) in WEIGHTS.items() if key not in ADDED or rest(key) and not any(f is FILES[WEIGHTS[key][0][0]] for f, *_ in fits[key][0])],
+        choices=[dict(key=key, says=says, top=propose, size=rest(key) or size(key), fits=fits[key][1][0] <= 0) for key, (_, says, propose, _) in WEIGHTS.items() if key not in ADDED or rest(key) and not any(f is FILES[WEIGHTS[key][0][0]] for f, *_ in fits[key][0])],
         folders=folders["diffusion_models"], where=next((folders["diffusion_models"].index(folder) for f, folder, _ in plan if f.kind == "diffusion_models"), None))
 
 

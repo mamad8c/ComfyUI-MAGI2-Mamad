@@ -25,6 +25,11 @@ for language in words.LANGUAGES:
     print(f"{language}: {sum(t in known for t in now)} of {len(now)} texts")
 python = "".join(f.read_text(encoding="utf-8") for f in (*ROOT.glob("*.py"), *(ROOT / "engine").glob("*.py")) if f.name != "experts.py").replace("\\n", "\n")
 gone = [text for text in words.HEARD if (part := max(re.split(r"\{\d+\}|, (?=\{\d)", text), key=len).strip(" .,")) not in python and not re.search("layers do not fit in RAM|part of its data waits", part)]   # put together from pieces
+sys.path.insert(0, str(ROOT))
+from engine import download
+numbers = lambda s: (lambda seen: re.sub(r"\d+(?:\.\d+)*", lambda m: f"{{{next(seen)}}}", s))(iter(range(9)))
+lost = [s for _, says, _, why in download.WEIGHTS.values() for s in (says, *re.split(r"(?<=\.) (?=[A-Z]|\d+%)", why)) if s and not {s, numbers(s)} & set(words.HEARD)]
+assert not lost, ("'Download' says these only in English, see HEARD in locales/words.py", lost)
 assert not gone, ("Python no longer writes these texts, see HEARD in locales/words.py", gone)
 notes, titles = words.ours()
 for language in words.LANGUAGES:

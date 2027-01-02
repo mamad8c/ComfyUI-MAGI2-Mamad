@@ -127,6 +127,8 @@ for free in range(12, 31):
     assert S.choose_card(None, 61200, E.TRUNK, E.INDEX, None, layers=S.LAYERS - len(away), card=(free, 99.))[1] == away, free
 
 assert ask({"width": 900})["total_s"] == ask({"width": 896})["total_s"] and ask({"steps": 8, "bits": "1*1+2*15"})["total_s"] == ask({"steps": 8, "bits": "1*1+2*7"})["total_s"] and not S.told()          # as the run, which says it
+full = ask({"quality": "full"})                                     # 4 bits in every step, as with the plan; the others as ever
+assert full["plan"]["bits"] == [4.] * 16 and full["total_s"] == ask({"bits": "4*16"})["total_s"] > ask({"quality": "best"})["total_s"] and ask({"quality": "best"})["plan"]["bits"] == [1.] + [2.25] * 15 and a["plan"]["bits"] == [1.] + [1.58] * 15
 for bad in ({"seconds": -1}, {"steps": "x"}, {"quality": "ultra"}, {"bits": "lots"}, {"sampler": "dpm_adaptive"}):
     try:
         ask(bad)
@@ -238,16 +240,11 @@ b, known = ask(card="RTX 5080", ssd_gb_s=12), ask(ssd_gb_s=12)
 assert b["exact"] is False and "not measured" in b["note"] and b["high_s"] > 2 * b["low_s"] and known["exact"] and not known["note"]
 
 # files with the same bits for every expert: nothing to choose, every step reads all that is not kept
-for name, gb in (("qtip", 125.93),):
+for name, gb in (("qtip", 125.93), ("w4a8", 263.64)):
     b = ask({"weights": name})
     p = b["plan"]
     assert b["fits"] and not b["exact"] and "same number of bits" in b["note"] and len(set(p["bits"])) == 1 and abs(b["step"]["read_gb"] - (gb - p["kept_in_ram_gb"] - p["kept_on_card_gb"])) < .3, b
     assert ask({"weights": name, "bits": 1.4, "quality": "best"})["total_s"] == b["total_s"] > a["total_s"] and ask({"weights": name, "clips": 2})["per_clip_s"] < b["per_clip_s"]
-try:
-    ask({"weights": "w4a8"})
-    raise AssertionError("an estimate for a file that has none")
-except S.SetupError as e:
-    assert "No time estimate" in str(e)
 big = E.estimate({"clip": {"weights": "qtip", "width": 640, "height": 368}, "pc": dict(card="RTX PRO 6000", card_free_gb=101, ram_free_gb=186, ram_gb=40, ssd_gb_s=8.9)})
 assert abs(big["step"]["read_gb"] - 23.4) < 4 and big["pace"] == "card", big                  # C's clip on an RTX PRO 6000
 # several generations in one run

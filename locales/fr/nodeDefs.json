@@ -654,7 +654,7 @@
     "tooltip": "De 'MAGI-2 Home Load Model' ou 'MAGI-2 Home Load LoRA'."
    },
    "quality": {
-    "tooltip": "Combien de bits par poids le modèle utilise. Plus : détails plus propres, plus lent. fast : 1.4. balanced : 1.58. best : 2.25, lit 40 % de plus sur le SSD. Les poids à bits fixes, comme QTIP, restent tels quels."
+    "tooltip": "Combien de bits par poids le modèle utilise. Plus : détails plus propres, plus lent. fast : 1.4. balanced : 1.58. best : 2.25, lit 40 % de plus sur le SSD. full : 4 à chaque étape, lit 2.5 fois plus. Les poids à bits fixes, comme QTIP, restent tels quels."
    },
    "ref_latents": {
     "tooltip": "De 'MAGI-2 Home Encode References'. Donnez les mêmes références à 'MAGI-2 Home Text Encode'. Tous les clips d'un batch les partagent."
@@ -691,7 +691,7 @@
     "tooltip": "Votre prompt, de 'MAGI-2 Home Text Encode'."
    },
    "quality": {
-    "tooltip": "Combien de bits par poids le modèle utilise. Plus : détails plus propres, plus lent. fast : 1.4. balanced : 1.58. best : 2.25, lit 40 % de plus sur le SSD. Les poids à bits fixes, comme QTIP, restent tels quels."
+    "tooltip": "Combien de bits par poids le modèle utilise. Plus : détails plus propres, plus lent. fast : 1.4. balanced : 1.58. best : 2.25, lit 40 % de plus sur le SSD. full : 4 à chaque étape, lit 2.5 fois plus. Les poids à bits fixes, comme QTIP, restent tels quels."
    },
    "ref_latents": {
     "tooltip": "De 'MAGI-2 Home Encode References'. Donnez les mêmes références à 'MAGI-2 Home Text Encode'. Tous les clips d'un batch les partagent."
@@ -752,7 +752,7 @@
     "tooltip": "Votre prompt, de 'MAGI-2 Home Text Encode'."
    },
    "quality": {
-    "tooltip": "Combien de bits par poids le modèle utilise. Plus : détails plus propres, plus lent. fast : 1.4. balanced : 1.58. best : 2.25, lit 40 % de plus sur le SSD. Les poids à bits fixes, comme QTIP, restent tels quels."
+    "tooltip": "Combien de bits par poids le modèle utilise. Plus : détails plus propres, plus lent. fast : 1.4. balanced : 1.58. best : 2.25, lit 40 % de plus sur le SSD. full : 4 à chaque étape, lit 2.5 fois plus. Les poids à bits fixes, comme QTIP, restent tels quels."
    },
    "ref_latents": {
     "tooltip": "De 'MAGI-2 Home Encode References'. Donnez les mêmes références à 'MAGI-2 Home Text Encode'. Tous les clips d'un batch les partagent."
@@ -1277,7 +1277,7 @@
     "tooltip": "Votre prompt, de 'MAGI-2 Home Text Encode'."
    },
    "quality": {
-    "tooltip": "Combien de bits par poids le modèle utilise. Plus : détails plus propres, plus lent. fast : 1.4. balanced : 1.58. best : 2.25, lit 40 % de plus sur le SSD. Les poids à bits fixes, comme QTIP, restent tels quels."
+    "tooltip": "Combien de bits par poids le modèle utilise. Plus : détails plus propres, plus lent. fast : 1.4. balanced : 1.58. best : 2.25, lit 40 % de plus sur le SSD. full : 4 à chaque étape, lit 2.5 fois plus. Les poids à bits fixes, comme QTIP, restent tels quels."
    },
    "ref_latents": {
     "tooltip": "De 'MAGI-2 Home Encode References'. Donnez les mêmes références à 'MAGI-2 Home Text Encode'. Tous les clips d'un batch les partagent."
@@ -1344,7 +1344,7 @@
     "tooltip": "Votre prompt, de 'MAGI-2 Home Text Encode'."
    },
    "quality": {
-    "tooltip": "Combien de bits par poids le modèle utilise. Plus : détails plus propres, plus lent. fast : 1.4. balanced : 1.58. best : 2.25, lit 40 % de plus sur le SSD. Les poids à bits fixes, comme QTIP, restent tels quels."
+    "tooltip": "Combien de bits par poids le modèle utilise. Plus : détails plus propres, plus lent. fast : 1.4. balanced : 1.58. best : 2.25, lit 40 % de plus sur le SSD. full : 4 à chaque étape, lit 2.5 fois plus. Les poids à bits fixes, comme QTIP, restent tels quels."
    },
    "ref_latents": {
     "tooltip": "De 'MAGI-2 Home Encode References'. Donnez les mêmes références à 'MAGI-2 Home Text Encode'. Tous les clips d'un batch les partagent."
@@ -1409,7 +1409,7 @@
     "tooltip": "Où, dans les étapes, le LoRA finit. 1 : après la dernière. 0.75 : après l'étape 3 sur 4, ou 6 sur 8. Pour deux LoRA à tour de rôle, donnez ce nombre au deuxième comme start_percent."
    },
    "first_step": {
-    "tooltip": "Le LoRA agit à partir de cette étape ; les étapes d'avant se font sans lui. 1 : dès le début. Plus haut : les mouvements et les coupes franches restent plus proches du modèle sans LoRA. Avec le scheduler 'simple', les étapes d'avant sont aussi petites que dans un clip de 16 étapes, et les autres se partagent le reste. Ne coûte pas de temps."
+    "tooltip": "Le LoRA agit à partir de cette étape ; les étapes d'avant se font sans lui. 1 : dès le début. Plus haut : les mouvements et les coupes franches restent plus proches du modèle sans LoRA. Avec le scheduler 'simple', les étapes d'avant sont aussi petites que dans un clip de 16 étapes, et les autres se partagent le reste. Si un LoRA pour peu d'étapes y agit déjà, toutes les étapes gardent leur taille. Ne coûte pas de temps."
    },
    "last_step": {
     "tooltip": "Le LoRA agit jusqu'à cette étape. Les étapes suivantes se font sans lui. 10000 : jusqu'à la fin."
@@ -1446,7 +1446,7 @@
     "tooltip": "Où, dans les étapes, le LoRA finit. 1 : après la dernière. 0.75 : après l'étape 3 sur 4, ou 6 sur 8. Pour deux LoRA à tour de rôle, donnez ce nombre au deuxième comme start_percent."
    },
    "first_step": {
-    "tooltip": "Le LoRA agit à partir de cette étape ; les étapes d'avant se font sans lui. 1 : dès le début. Plus haut : les mouvements et les coupes franches restent plus proches du modèle sans LoRA. Avec le scheduler 'simple', les étapes d'avant sont aussi petites que dans un clip de 16 étapes, et les autres se partagent le reste. Ne coûte pas de temps."
+    "tooltip": "Le LoRA agit à partir de cette étape ; les étapes d'avant se font sans lui. 1 : dès le début. Plus haut : les mouvements et les coupes franches restent plus proches du modèle sans LoRA. Avec le scheduler 'simple', les étapes d'avant sont aussi petites que dans un clip de 16 étapes, et les autres se partagent le reste. Si un LoRA pour peu d'étapes y agit déjà, toutes les étapes gardent leur taille. Ne coûte pas de temps."
    },
    "last_step": {
     "tooltip": "Le LoRA agit jusqu'à cette étape. Les étapes suivantes se font sans lui. 10000 : jusqu'à la fin."
@@ -1483,7 +1483,7 @@
     "tooltip": "Go de la carte pour les poids qui y restent. Plus, c'est plus rapide ; trop, et le clip peut s'arrêter avec une erreur. -1 : ce qui reste à côté de tout le reste."
    },
    "experts": {
-    "tooltip": "Les poids de MAGI-2. auto : le fichier fait pour ces nœuds, sinon le plus petit installé. Les petits fichiers sont lus plus vite, les grands sont plus précis. Poids en plusieurs fichiers : choisissez le fichier 1-bit, ou le dossier de MAGI-2-INT4-ConvRot ou de lf_progressive."
+    "tooltip": "Les poids de MAGI-2. auto : le fichier fait pour ces nœuds, sinon le plus petit installé. Si le SSD lit à 7 GB/s ou plus, auto préfère un fichier de 4 bits ou plus. Les petits fichiers sont lus plus vite, les grands sont plus précis. Poids en plusieurs fichiers : choisissez le fichier 1-bit, ou le dossier de MAGI-2-INT4-ConvRot ou de lf_progressive."
    },
    "keep_experts": {
     "tooltip": "Expérimental. Moins d'experts : plus rapide sur un PC qui attend son SSD, mais les détails peuvent en souffrir. Pour des plans uniques. Dans les histoires à plusieurs plans, les coupes peuvent devenir floues. Les clips qui en prolongent un autre peuvent montrer des points clairs avec 50% : prenez-y au moins 75%. half : chaque étape lit la moitié dont elle a le plus besoin. auto : pareil, mais les deux premières étapes lisent tout. 75%, 50% : aussi avec le téléchargement plus petit."
@@ -1645,7 +1645,7 @@
     "tooltip": "De 'MAGI-2 Home Text Encode'. Décrivez ce qui se passe, les bruits et les paroles."
    },
    "quality": {
-    "tooltip": "Combien de bits par poids le modèle utilise. Plus : détails plus propres, plus lent. fast : 1.4. balanced : 1.58. best : 2.25, lit 40 % de plus sur le SSD. Les poids à bits fixes, comme QTIP, restent tels quels."
+    "tooltip": "Combien de bits par poids le modèle utilise. Plus : détails plus propres, plus lent. fast : 1.4. balanced : 1.58. best : 2.25, lit 40 % de plus sur le SSD. full : 4 à chaque étape, lit 2.5 fois plus. Les poids à bits fixes, comme QTIP, restent tels quels."
    },
    "ref_latents": {
     "tooltip": "De 'MAGI-2 Home Encode References'. Donnez les mêmes références à 'MAGI-2 Home Text Encode'. Tous les clips d'un batch les partagent."
@@ -2563,7 +2563,7 @@
     "tooltip": "Images par seconde. Le modèle est fait pour 12.5 et 25. 25 donne des mouvements plus fluides et prend plus de temps."
    },
    "quality": {
-    "tooltip": "Combien de bits par poids le modèle utilise. Plus : détails plus propres, plus lent. fast : 1.4. balanced : 1.58. best : 2.25, lit 40 % de plus sur le SSD. Les poids à bits fixes, comme QTIP, restent tels quels."
+    "tooltip": "Combien de bits par poids le modèle utilise. Plus : détails plus propres, plus lent. fast : 1.4. balanced : 1.58. best : 2.25, lit 40 % de plus sur le SSD. full : 4 à chaque étape, lit 2.5 fois plus. Les poids à bits fixes, comme QTIP, restent tels quels."
    },
    "seconds": {
     "tooltip": "Durée du clip, arrondie vers le haut à ce que le modèle peut faire. Plus long : plus de temps et plus de mémoire de la carte. 0 : une seule image fixe, sans son."

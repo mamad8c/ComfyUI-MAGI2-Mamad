@@ -654,7 +654,7 @@
     "tooltip": "'MAGI-2 Home Load Model' ya da 'MAGI-2 Home Load LoRA' düğümünden."
    },
    "quality": {
-    "tooltip": "Modelin ağırlık başına kaç bit kullandığı. Fazlası: daha temiz ayrıntılar, daha yavaş. fast: 1.4. balanced: 1.58. best: 2.25, SSD'den %40 daha çok okur. QTIP gibi sabit bitli ağırlıklar olduğu gibi kalır."
+    "tooltip": "Modelin ağırlık başına kaç bit kullandığı. Fazlası: daha temiz ayrıntılar, daha yavaş. fast: 1.4. balanced: 1.58. best: 2.25, SSD'den %40 daha çok okur. full: her adımda 4, 2.5 kat okur. QTIP gibi sabit bitli ağırlıklar olduğu gibi kalır."
    },
    "ref_latents": {
     "tooltip": "'MAGI-2 Home Encode References' düğümünden. 'MAGI-2 Home Text Encode' düğümüne de aynı referansları verin. Bir batch içindeki bütün klipler bunları paylaşır."
@@ -691,7 +691,7 @@
     "tooltip": "Promptunuz, 'MAGI-2 Home Text Encode' düğümünden."
    },
    "quality": {
-    "tooltip": "Modelin ağırlık başına kaç bit kullandığı. Fazlası: daha temiz ayrıntılar, daha yavaş. fast: 1.4. balanced: 1.58. best: 2.25, SSD'den %40 daha çok okur. QTIP gibi sabit bitli ağırlıklar olduğu gibi kalır."
+    "tooltip": "Modelin ağırlık başına kaç bit kullandığı. Fazlası: daha temiz ayrıntılar, daha yavaş. fast: 1.4. balanced: 1.58. best: 2.25, SSD'den %40 daha çok okur. full: her adımda 4, 2.5 kat okur. QTIP gibi sabit bitli ağırlıklar olduğu gibi kalır."
    },
    "ref_latents": {
     "tooltip": "'MAGI-2 Home Encode References' düğümünden. 'MAGI-2 Home Text Encode' düğümüne de aynı referansları verin. Bir batch içindeki bütün klipler bunları paylaşır."
@@ -752,7 +752,7 @@
     "tooltip": "Promptunuz, 'MAGI-2 Home Text Encode' düğümünden."
    },
    "quality": {
-    "tooltip": "Modelin ağırlık başına kaç bit kullandığı. Fazlası: daha temiz ayrıntılar, daha yavaş. fast: 1.4. balanced: 1.58. best: 2.25, SSD'den %40 daha çok okur. QTIP gibi sabit bitli ağırlıklar olduğu gibi kalır."
+    "tooltip": "Modelin ağırlık başına kaç bit kullandığı. Fazlası: daha temiz ayrıntılar, daha yavaş. fast: 1.4. balanced: 1.58. best: 2.25, SSD'den %40 daha çok okur. full: her adımda 4, 2.5 kat okur. QTIP gibi sabit bitli ağırlıklar olduğu gibi kalır."
    },
    "ref_latents": {
     "tooltip": "'MAGI-2 Home Encode References' düğümünden. 'MAGI-2 Home Text Encode' düğümüne de aynı referansları verin. Bir batch içindeki bütün klipler bunları paylaşır."
@@ -1277,7 +1277,7 @@
     "tooltip": "Promptunuz, 'MAGI-2 Home Text Encode' düğümünden."
    },
    "quality": {
-    "tooltip": "Modelin ağırlık başına kaç bit kullandığı. Fazlası: daha temiz ayrıntılar, daha yavaş. fast: 1.4. balanced: 1.58. best: 2.25, SSD'den %40 daha çok okur. QTIP gibi sabit bitli ağırlıklar olduğu gibi kalır."
+    "tooltip": "Modelin ağırlık başına kaç bit kullandığı. Fazlası: daha temiz ayrıntılar, daha yavaş. fast: 1.4. balanced: 1.58. best: 2.25, SSD'den %40 daha çok okur. full: her adımda 4, 2.5 kat okur. QTIP gibi sabit bitli ağırlıklar olduğu gibi kalır."
    },
    "ref_latents": {
     "tooltip": "'MAGI-2 Home Encode References' düğümünden. 'MAGI-2 Home Text Encode' düğümüne de aynı referansları verin. Bir batch içindeki bütün klipler bunları paylaşır."
@@ -1344,7 +1344,7 @@
     "tooltip": "Promptunuz, 'MAGI-2 Home Text Encode' düğümünden."
    },
    "quality": {
-    "tooltip": "Modelin ağırlık başına kaç bit kullandığı. Fazlası: daha temiz ayrıntılar, daha yavaş. fast: 1.4. balanced: 1.58. best: 2.25, SSD'den %40 daha çok okur. QTIP gibi sabit bitli ağırlıklar olduğu gibi kalır."
+    "tooltip": "Modelin ağırlık başına kaç bit kullandığı. Fazlası: daha temiz ayrıntılar, daha yavaş. fast: 1.4. balanced: 1.58. best: 2.25, SSD'den %40 daha çok okur. full: her adımda 4, 2.5 kat okur. QTIP gibi sabit bitli ağırlıklar olduğu gibi kalır."
    },
    "ref_latents": {
     "tooltip": "'MAGI-2 Home Encode References' düğümünden. 'MAGI-2 Home Text Encode' düğümüne de aynı referansları verin. Bir batch içindeki bütün klipler bunları paylaşır."
@@ -1409,7 +1409,7 @@
     "tooltip": "LoRA'nın adımların neresinde bittiği. 1: sonuncudan sonra. 0.75: 4 adımın 3.'sünden ya da 8 adımın 6.'sından sonra. Sırayla çalışan iki LoRA için bu sayıyı ikincisine start_percent olarak verin."
    },
    "first_step": {
-    "tooltip": "LoRA bu adımdan itibaren çalışır; önceki adımlar onsuz yapılır. 1: baştan itibaren. Yüksek: hareketler ve sert kesmeler, LoRA'sız modele daha yakın kalır. scheduler 'simple' iken önceki adımlar 16 adımlık bir klipteki kadar küçüktür, kalanı diğerleri paylaşır. Süreyi etkilemez."
+    "tooltip": "LoRA bu adımdan itibaren çalışır; önceki adımlar onsuz yapılır. 1: baştan itibaren. Yüksek: hareketler ve sert kesmeler, LoRA'sız modele daha yakın kalır. scheduler 'simple' iken önceki adımlar 16 adımlık bir klipteki kadar küçüktür, kalanı diğerleri paylaşır. Orada zaten az adım için bir LoRA çalışıyorsa tüm adımlar boyutunu korur. Süreyi etkilemez."
    },
    "last_step": {
     "tooltip": "LoRA bu adıma kadar çalışır. Sonraki adımlar onsuz yapılır. 10000: sona kadar."
@@ -1446,7 +1446,7 @@
     "tooltip": "LoRA'nın adımların neresinde bittiği. 1: sonuncudan sonra. 0.75: 4 adımın 3.'sünden ya da 8 adımın 6.'sından sonra. Sırayla çalışan iki LoRA için bu sayıyı ikincisine start_percent olarak verin."
    },
    "first_step": {
-    "tooltip": "LoRA bu adımdan itibaren çalışır; önceki adımlar onsuz yapılır. 1: baştan itibaren. Yüksek: hareketler ve sert kesmeler, LoRA'sız modele daha yakın kalır. scheduler 'simple' iken önceki adımlar 16 adımlık bir klipteki kadar küçüktür, kalanı diğerleri paylaşır. Süreyi etkilemez."
+    "tooltip": "LoRA bu adımdan itibaren çalışır; önceki adımlar onsuz yapılır. 1: baştan itibaren. Yüksek: hareketler ve sert kesmeler, LoRA'sız modele daha yakın kalır. scheduler 'simple' iken önceki adımlar 16 adımlık bir klipteki kadar küçüktür, kalanı diğerleri paylaşır. Orada zaten az adım için bir LoRA çalışıyorsa tüm adımlar boyutunu korur. Süreyi etkilemez."
    },
    "last_step": {
     "tooltip": "LoRA bu adıma kadar çalışır. Sonraki adımlar onsuz yapılır. 10000: sona kadar."
@@ -1483,7 +1483,7 @@
     "tooltip": "Kartta kalan ağırlıklar için GB. Fazlası daha hızlıdır; çok fazlası klibi hatayla durdurabilir. -1: diğer her şeyden geriye kalan."
    },
    "experts": {
-    "tooltip": "MAGI-2'nin ağırlıkları. auto: bu düğümler için yapılmış dosya, yoksa kurulu en küçük dosya. Küçük dosyalar daha hızlı okunur, büyükler daha hassastır. Birden çok dosyadaki ağırlıklar: 1-bit dosyasını ya da MAGI-2-INT4-ConvRot veya lf_progressive klasörünü seçin."
+    "tooltip": "MAGI-2'nin ağırlıkları. auto: bu düğümler için yapılmış dosya, yoksa kurulu en küçük dosya. SSD 7 GB/s veya daha hızlı okuyorsa auto, 4 bit veya daha fazlasına sahip bir dosyayı tercih eder. Küçük dosyalar daha hızlı okunur, büyükler daha hassastır. Birden çok dosyadaki ağırlıklar: 1-bit dosyasını ya da MAGI-2-INT4-ConvRot veya lf_progressive klasörünü seçin."
    },
    "keep_experts": {
     "tooltip": "Deneysel. Daha az uzman, SSD'sini bekleyen bir PC'de daha hızlıdır, ama ayrıntılar bozulabilir. Tek çekimler için. Birden çok çekimli hikâyelerde kesmeler bulanıklaşabilir. Başka bir klibin devamı olan kliplerde 50% ile açık renkli noktalar oluşabilir: orada en az 75% kullanın. half: her adım en çok ihtiyaç duyduğu yarıyı okur. auto: aynısı, ama ilk iki adım hepsini okur. 75%, 50%: daha küçük indirmeyle de olur."
@@ -1645,7 +1645,7 @@
     "tooltip": "'MAGI-2 Home Text Encode' düğümünden. Ne olduğunu, gürültüleri ve söylenen sözleri anlatın."
    },
    "quality": {
-    "tooltip": "Modelin ağırlık başına kaç bit kullandığı. Fazlası: daha temiz ayrıntılar, daha yavaş. fast: 1.4. balanced: 1.58. best: 2.25, SSD'den %40 daha çok okur. QTIP gibi sabit bitli ağırlıklar olduğu gibi kalır."
+    "tooltip": "Modelin ağırlık başına kaç bit kullandığı. Fazlası: daha temiz ayrıntılar, daha yavaş. fast: 1.4. balanced: 1.58. best: 2.25, SSD'den %40 daha çok okur. full: her adımda 4, 2.5 kat okur. QTIP gibi sabit bitli ağırlıklar olduğu gibi kalır."
    },
    "ref_latents": {
     "tooltip": "'MAGI-2 Home Encode References' düğümünden. 'MAGI-2 Home Text Encode' düğümüne de aynı referansları verin. Bir batch içindeki bütün klipler bunları paylaşır."
@@ -2563,7 +2563,7 @@
     "tooltip": "Saniyedeki kare sayısı. Model 12.5 ve 25 için yapıldı. 25 daha akıcı hareket eder ve daha uzun sürer."
    },
    "quality": {
-    "tooltip": "Modelin ağırlık başına kaç bit kullandığı. Fazlası: daha temiz ayrıntılar, daha yavaş. fast: 1.4. balanced: 1.58. best: 2.25, SSD'den %40 daha çok okur. QTIP gibi sabit bitli ağırlıklar olduğu gibi kalır."
+    "tooltip": "Modelin ağırlık başına kaç bit kullandığı. Fazlası: daha temiz ayrıntılar, daha yavaş. fast: 1.4. balanced: 1.58. best: 2.25, SSD'den %40 daha çok okur. full: her adımda 4, 2.5 kat okur. QTIP gibi sabit bitli ağırlıklar olduğu gibi kalır."
    },
    "seconds": {
     "tooltip": "Klibin süresi, modelin yapabildiğine yukarı yuvarlanır. Uzunu: daha çok zaman ve kartın belleğinden daha çoğu. 0: tek bir sabit resim, sessiz."

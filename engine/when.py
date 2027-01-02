@@ -1,7 +1,8 @@
 """In which steps a LoRA works: first_step and last_step of 'MAGI-2 Home Load LoRA'. A step is a noise level, however often a sampler asks the model there.
 
 A LoRA for few steps makes long steps possible. In the first steps of a clip it also softened cuts and weakened actions, so a clip can start without it. Those steps are as long as in a
-clip of 16 steps, which the model is made for; the others share the rest, see layout.pace(). As long as the others, they softened the cuts just the same."""
+clip of 16 steps, which the model is made for; the others share the rest, see layout.pace(). As long as the others, they softened the cuts just the same. If such a LoRA works there already,
+long steps are right, and another LoRA that starts later changes nothing about them."""
 import os
 
 import torch
@@ -49,9 +50,30 @@ def sets(specs):
 
 
 def short_steps(specs):
-    """How many steps at the start are as long as in a clip of 16 steps: those before the last LoRA starts. If another LoRA ends there, it hands over, and nothing changes."""
-    some = _used(pictured(specs))
-    return max((a - 1 for i, a, _ in some if not any(b == a - 1 for j, _, b in some if j != i)), default=0)
+    """How many steps at the start are as long as in a clip of 16 steps: those before the last LoRA starts. Nothing changes if another LoRA ends there and hands over, or if all of
+    them have a LoRA for few steps, or this very file, already."""
+    from .lora import few_steps
+    specs = pictured(specs)
+    some = _used(specs)
+
+    def ready(i, a):
+        if any(b == a - 1 for j, _, b in some if j != i):
+            return True
+        fit = [(c, d) for j, c, d in some if j != i and c < a and (_same(specs[i], specs[j], "path") or few_steps(specs[j].get("path"))) and _everywhere(specs[j], specs)]
+        return all(any(c <= step <= d for c, d in fit) for step in range(1, a))
+    return max((a - 1 for i, a, _ in some if not ready(i, a)), default=0)
+
+
+def _same(a, b, *names):
+    return bool(a.get("path")) and all(a.get(name) == b.get(name) for name in names)
+
+
+def _everywhere(spec, specs):
+    """Whether it works at every noise level of its steps: alone, or with the other sets of its file."""
+    left = 1.
+    for high, low in sorted((s["noise"] for s in specs if "noise" in s and _same(s, spec, "path", "first", "last")), reverse=True):
+        left = min(left, low) if high >= left - ROUNDED else left
+    return "noise" not in spec or left <= 0
 
 
 def length_note(steps, short):
@@ -164,12 +186,12 @@ def timed(stages, levels):
 
 def lines(specs, levels):
     """What the report says about LoRAs that leave out steps, or whose sound or layers have a strength of their own."""
-    from .lora import as_one, label, line
+    from .lora import as_one, label, line, strengths
     count, out, specs = len(distinct(levels[:-1])), [], list(specs or ())
     for s in specs:
-        first = as_one(s, specs)
+        first, both = as_one(s, specs), bool(s.get("beside")) and any(strengths(x)[0] and not x.get("beside") and _same(s, x, "path") for x in specs)
         if line(s) and first in (None, s):
-            out.append(line({k: v for k, v in s.items() if first is None or k != "set"}))
+            out.append(line({k: v for k, v in s.items() if first is None or k != "set"}, not both))
         (a, b), n, name = span(s), count, label(s)
         if "typed" in s:
             a, b, n = s["typed"]
@@ -185,4 +207,13 @@ def lines(specs, levels):
         else:
             why = "it ends before this sampler starts" if b < 1 else f"last_step {b} comes before first_step {a}" if b < a else f"it starts at step {a}, and this sampler makes {n}"
             out.append(Changed(f"{name}: not used, because {why}."))
+    for i, s in enumerate(specs):
+        for x in specs[i + 1:]:
+            (a, b), (c, d) = ((y["typed"][:2] if "typed" in y else span(y)) for y in (s, x))
+            first, last = max(a, c), min(b, d, s["typed"][2] if "typed" in s else count)
+            if first <= last and _same(s, x, "path", "set", "beside") and any(p and q for p, q in zip(strengths(s), strengths(x))):
+                out.append(f"{label(s)}: works twice in " + (f"step {first}" if first == last else f"steps {first} to {last}") + ", so its strengths add up there.")
+        picture = strengths(s)[0]
+        if picture and not s.get("beside") and as_one(s, specs) in (None, s) and any(x.get("beside") and _same(s, x, "path", "set") for x in specs):
+            out.append(f"{label(s)}: strength_model {picture:g} changes the picture too. For the sound alone, set it to 0.")
     return out

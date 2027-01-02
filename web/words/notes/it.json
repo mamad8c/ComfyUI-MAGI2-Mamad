@@ -223,7 +223,7 @@
 "**To make one again:** its seed in *Sampler*, and 1 in *How many pictures*.": "**Per rifarne una:** il suo seed in *Sampler*, e 1 in *How many pictures*.",
 "**Size:** up to 4096×4096.": "**Dimensioni:** fino a 4096×4096.",
 "**Clearer small writing in the background:** `steps` 16, and `strength_model` 0 in *Load LoRA*. Takes 235 s.": "**Scritte piccole più chiare sullo sfondo:** `steps` a 16, e `strength_model` a 0 in *Load LoRA*. Ci vogliono 235 s.",
-"**Cleaner wool and hair at full size:** choose *EntroPack 3.4* (213 GB) in *Load Model* if you have it. *QTIP Mix* (113 GB) makes them look slightly woven.": "**Lana e capelli più puliti a grandezza reale:** scegli *EntroPack 3.4* (213 GB) in *Load Model* se ce l'hai. Con *QTIP Mix* (113 GB) sembrano leggermente tessuti.",
+"**Cleaner wool and hair at full size:** choose a file with 4 bits in *Load Model*, or *EntroPack 3.4* (213 GB). *QTIP Mix* (113 GB) makes them look slightly woven.": "**Lana e capelli più puliti a grandezza reale:** scegli un file a 4 bit in *Load Model*, oppure *EntroPack 3.4* (213 GB). Con *QTIP Mix* (113 GB) sembrano leggermente tessuti.",
 "It makes 5 seconds with sound at 896×512.": "Crea 5 secondi con suono a 896×512.",
 "*Choose Quality* sets the steps and the LoRA. Its menu shows how long your clip takes on this PC:": "*Choose Quality* imposta i passi e il LoRA. Il suo menu mostra quanto ci mette il tuo clip su questo PC:",
 "- **Fast**: 8 steps, the first 6 smaller. A little softer": "- **Fast**: 8 passi, i primi 6 più piccoli. Un po' più morbido",

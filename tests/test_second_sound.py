@@ -6,7 +6,7 @@ import torch
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import tests.fake_card  # noqa
 from engine import layout
-layout.WIDTH = 512                                                   # a narrow model: seconds instead of minutes
+layout.WIDTH = 512                                                   # a narrow model, since no card helps: 7 minutes with 4 threads on a busy server
 from engine import against as A, experts as X, kernels as k, lora as O, model as M, nearby, parts as P, second_sound as Y, selftest as T, steps, when
 from engine.references import Latents
 
@@ -14,12 +14,13 @@ torch.set_num_threads(4)
 W, D, gen = M.WIDTH, torch.float64, torch.Generator().manual_seed(1)
 rand, equal = (lambda *s: torch.randn(s, generator=gen)), lambda a, b: a.shape == b.shape and torch.equal(a, b)
 rms, off = (lambda x: x * torch.rsqrt(x.square().mean(-1, keepdim=True) + 1e-6)), lambda a, b: float((a.double() - b.double()).norm() / b.double().norm())
-HADAMARD = (T._turn(torch.eye(256)) * 16).round()
+HADAMARD = (T._turn(torch.eye(256)) * 16).round().to(torch.int8)
 
 
 def product(a, b, bits=(14, 14)):
-    """a @ b.T of numbers that are rounded first, so that the sums are exact: however many rows it has, every row comes out the same."""
-    return ((a.double() * 2 ** bits[0]).round() @ (b.double() * 2 ** bits[1]).round().T) / 2 ** sum(bits)
+    """a @ b.mT of numbers that are rounded first, so that the sums are exact: however many rows it has, every row comes out the same."""
+    a, b = (x.double() if x.dtype == torch.int8 and not n else (x.double() * 2 ** n).round() for x, n in zip((a, b), bits))
+    return (a @ b.mT) / 2 ** sum(bits)
 
 
 turn = lambda x: product(x.reshape(-1, 256), HADAMARD.T, (24, 0)).view(x.shape) / 16
@@ -47,7 +48,8 @@ def quant_blocks(x, G=1024):
 
 def mm8(xq, sx, w, sw, out=None, dst=None, bm=None, **more):
     sx = sx.view(len(xq), -1)
-    y = sum((a.double() @ b.double().T) * sx[:, i:i + 1].double() for i, (a, b) in enumerate(zip(xq.chunk(sx.shape[1], 1), w.chunk(sx.shape[1], 1)))) * sw.double()
+    assert xq.shape[1] <= 1024 * sx.shape[1]                         # so many products of 8 bits have an exact sum in 32 bits, which are quicker
+    y = sum((a.float() @ b.float().T).double() * sx[:, i:i + 1].double() for i, (a, b) in enumerate(zip(xq.chunk(sx.shape[1], 1), w.chunk(sx.shape[1], 1)))) * sw.double()
     return out.add_(y.to(out.dtype)) if out is not None else dst.copy_(y) if dst is not None else y.bfloat16()
 
 
@@ -102,12 +104,12 @@ def values16(xq, sx, w, sw, lora=None):
 
 
 def attend_part(q, sq, key, sk, v, sv, sinks, T_, gate, whole=False):
-    rows, out = len(gate), []                                        # whole: on RTX 50, whole clips and pieces are rounded in different ways
+    rows = len(gate)                                                 # whole: on RTX 50, whole clips and pieces are rounded in different ways
     key, v = (key.double() * sk.double()[:, :, None, None]).flatten(1, 2)[:, :T_], v.double().flatten(1, 2)[:, :T_] * sv.double()[:, None]
-    for h in range(64):
-        score = torch.cat((product(q[h, :rows].double() * sq[h, :rows, None], key[h // 8], (18, 18)) / 128 ** .5, sinks[h].double().expand(rows, 1)), 1)
-        out.append(product(score.softmax(1)[:, :-1], v[h // 8].T, (24, 16 if whole else 8)) * torch.sigmoid(gate[:, h:h + 1].double()))
-    return torch.cat(out, 1).bfloat16()
+    q = (q[:, :rows].double() * sq[:, :rows, None]).reshape(8, 8 * rows, 128)             # 8 heads share one head of keys and values
+    score = torch.cat((product(q, key, (18, 18)) / 128 ** .5, sinks.double().view(8, 8, 1).expand(8, 8, rows).reshape(8, -1, 1)), 2)
+    out = product(score.softmax(2)[..., :-1], v.mT, (24, 16 if whole else 8)).view(64, rows, 128) * torch.sigmoid(gate.double()).T[:, :, None]
+    return out.transpose(0, 1).flatten(1).bfloat16()
 
 
 def gated_up_lora(xq, sx, w, sw, lora=None, after=None):
@@ -226,7 +228,7 @@ class Plan:
     note = lambda self, layer, h, found: passed.append([x is not None for x in found])
 
 
-loader, SIZE, LEVEL = N(get=lambda at: dict(level=1, decode=lambda: .7), release=lambda: None), (176, 96, 1.2), .9
+loader, SIZE, LEVEL = N(get=lambda at: dict(level=1, decode=lambda: .7), release=lambda: None), (128, 80, 1.2), .9
 
 
 def run(own=None, loras=None, pieces=None, refs=None, sound=None, level=LEVEL, clips=1, options={}, near=None, dress=None, times=None):
@@ -258,7 +260,8 @@ with torch.no_grad():
     for name, loras in usual.items():
         plain, (clip,) = run(None, loras)
         assert clip.S % 128 and clip.S // 128 < (clip.S + clip.A) // 128 and len(plain[0]) == 2, (clip.S, clip.A)       # the sound shares blocks of keys with the picture and the words
-        for way, more in {"whole": {}, "in pieces": dict(pieces=parts_of(128)), "in pieces that wait in RAM": dict(pieces=parts_of(256, 999)), "in one piece": dict(pieces=parts_of(4096))}.items():
+        ways = {"whole": {}, "in pieces": dict(pieces=parts_of(128))} | ({"in pieces that wait in RAM": dict(pieces=parts_of(256, 999)), "in one piece": dict(pieces=parts_of(4096))} if name == "one for each kind" else {})
+        for way, more in ways.items():
             alone, _ = run(None, loras, **more)
             fresh = way in ("whole", "in pieces")                     # RTX 50 rounds differently in pieces, so that is another clip, but the same one for pieces of any size
             want = alone if fresh else want

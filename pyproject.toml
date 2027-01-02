@@ -1,6 +1,6 @@
 [project]
 name = "comfyui-magi2-mamad"
-version = "2.9.13"
+version = "2.9.14"
 description = "ComfyUI nodes that run the full MAGI-2, video and sound, on one home PC"
 license = { file = "LICENSE" }
 readme = "README.md"

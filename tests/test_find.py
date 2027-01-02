@@ -145,6 +145,7 @@ def load(name="auto", trunk="auto"): return P.MAGI2HomeLoadModel().load(name, tr
 
 try:
     # ---- auto
+    tries, P._reads = P._reads, lambda files, now=False: 0.                                                               # the SSD's speed isn't known
     for f in (OURS, QTIP, FOUR):
         scene(f); assert auto() == f and load()["weights"] == f"Model file: {f} (chosen by auto)", f
     inputs = P.MAGI2HomeLoadModel.INPUT_TYPES()["required"]["experts"]
@@ -153,6 +154,20 @@ try:
     scene(QTIP); in_parts(disk / "some" / "magi2_w4a8_int"); assert auto() == QTIP and "some/magi2_w4a8_int" in P._found("experts")
     scene(FOUR, QTIP); assert auto() == QTIP                                                                             # the smaller one is read faster
     scene(FOUR, QTIP, OURS); assert auto() == OURS and list(P._found("experts"))[0] == OURS
+    tried = []
+    for speed, name, more in ((5.5, QTIP, f"; left out: {FOUR}, because the SSD reads only 5.5 GB/s"), (6.5, FOUR, ""), (0., QTIP, "")):                    # 4 bits, if the SSD is fast enough. 0: nobody knows
+        P._reads = lambda files, now=False: tried.append((files, now)) or speed
+        scene(FOUR, QTIP); got = load()["weights"]; assert got == f"Model file: {name} (chosen by auto{more})" and auto() == name, got
+        assert tried[0] == ([str(disk / FOUR)], True) and tried[-1] == ([str(disk / FOUR)], False), tried; tried.clear()                                   # a clip may test its own weights, the page waits while one runs
+        for typed, name in ((3, QTIP), (7, FOUR)):
+            assert P.MAGI2HomeLoadModel().load("auto", "auto", 0, -1, ssd_gb_s=typed)[0]["weights"].startswith(f"Model file: {name} (")
+        assert P.MAGI2HomeLoadModel.IS_CHANGED("auto", "auto", ssd_gb_s=3) != P.MAGI2HomeLoadModel.IS_CHANGED("auto", "auto", ssd_gb_s=7) and P._files("auto", "auto", P.ANY)[1].endswith(QTIP) and not tried
+    P._reads = lambda files, now=False: 20.
+    scene(FOUR, QTIP, four=.5, full_check=True); assert auto() == QTIP                                                   # unfinished
+    half = "magi2_qtip_15_mix_50.safetensors"; scene(QTIP); write(disk / half, MAKE[QTIP], 1.); assert auto() == QTIP
+    scene(QTIP); in_parts(disk / "four"); assert auto() == "four"; scene(QTIP, OURS, FOUR); assert auto() == OURS
+    scene(FOUR, QTIP); P._reads = tries; gb_s = tries([str(disk / FOUR)], True); assert gb_s > 0 and tries([str(disk / FOUR)]) == gb_s and auto() == (FOUR if gb_s >= 6.5 else QTIP), gb_s; assert tries([str(disk / "nothing")], True) == 0      # tested once, then remembered
+    P._reads = lambda files, now=False: 0.
     scene(QTIP, FOUR); P._since[disk / QTIP] = ((disk / QTIP).stat().st_size, True)
     assert auto() == FOUR; P._since.clear(); assert auto() == QTIP                                                       # a form that runs since 2.9.0 comes after the others: an old workflow keeps its model
     half = "magi2_qtip_15_mix_50.safetensors"

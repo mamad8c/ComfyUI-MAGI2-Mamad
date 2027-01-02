@@ -8,7 +8,7 @@ Experimental. A notebook with three cells installs everything and opens ComfyUI:
 
 ## A rented machine
 
-On RunPod, vast.ai or another provider, take a template with PyTorch, 170 GB of disk (350 GB for our own file), a local NVMe SSD and driver 580 or newer, for an H100 or H200 better 595. In its terminal, in the folder with the space (`df -h` shows it):
+On RunPod, vast.ai or another provider, take a template with PyTorch, 170 GB of disk (310 GB for [4 bits](weights.md), 350 GB for our own file), a local NVMe SSD and driver 580 or newer, for an H100 or H200 better 595. In its terminal, in the folder with the space (`df -h` shows it):
 
 ```bash
 curl -fsSLO https://raw.githubusercontent.com/mamad8c/ComfyUI-MAGI2-Mamad/main/installer.py && python3 installer.py --new --start
@@ -16,7 +16,7 @@ curl -fsSLO https://raw.githubusercontent.com/mamad8c/ComfyUI-MAGI2-Mamad/main/i
 
 It shows card, RAM and disk, then installs ComfyUI, PyTorch and the nodes, downloads the weights and starts ComfyUI. The same line goes on after a stop, and starts ComfyUI again after a restart.
 
-**Is the machine right?** `python3 installer.py --check` measures it in 30 seconds and installs nothing.
+**Is the machine right?** `python3 installer.py --check` measures it in 30 seconds and installs nothing. If the SSD reads 7 GB/s or more, add `--weights w4a8` to the first line for weights with 4 bits, the best picture.
 
 **Open ComfyUI**, from the terminal of your PC. Take the SSH command that your provider shows, and add `-L 8188:127.0.0.1:8188`:
 

@@ -654,7 +654,7 @@
     "tooltip": "来自 'MAGI-2 Home Load Model' 或 'MAGI-2 Home Load LoRA'。"
    },
    "quality": {
-    "tooltip": "模型每个权重使用多少位。越多：细节越干净，越慢。fast：1.4。balanced：1.58。best：2.25，从 SSD 多读 40%。QTIP 等固定位数的权重保持不变。"
+    "tooltip": "模型每个权重使用多少位。越多：细节越干净，越慢。fast：1.4。balanced：1.58。best：2.25，从 SSD 多读 40%。full：每一步都是 4，读取量为 2.5 倍。QTIP 等固定位数的权重保持不变。"
    },
    "ref_latents": {
     "tooltip": "来自 'MAGI-2 Home Encode References'。请给 'MAGI-2 Home Text Encode' 接上同样的参考。一批中的所有片段共用它们。"
@@ -691,7 +691,7 @@
     "tooltip": "您的提示词，来自 'MAGI-2 Home Text Encode'。"
    },
    "quality": {
-    "tooltip": "模型每个权重使用多少位。越多：细节越干净，越慢。fast：1.4。balanced：1.58。best：2.25，从 SSD 多读 40%。QTIP 等固定位数的权重保持不变。"
+    "tooltip": "模型每个权重使用多少位。越多：细节越干净，越慢。fast：1.4。balanced：1.58。best：2.25，从 SSD 多读 40%。full：每一步都是 4，读取量为 2.5 倍。QTIP 等固定位数的权重保持不变。"
    },
    "ref_latents": {
     "tooltip": "来自 'MAGI-2 Home Encode References'。请给 'MAGI-2 Home Text Encode' 接上同样的参考。一批中的所有片段共用它们。"
@@ -752,7 +752,7 @@
     "tooltip": "您的提示词，来自 'MAGI-2 Home Text Encode'。"
    },
    "quality": {
-    "tooltip": "模型每个权重使用多少位。越多：细节越干净，越慢。fast：1.4。balanced：1.58。best：2.25，从 SSD 多读 40%。QTIP 等固定位数的权重保持不变。"
+    "tooltip": "模型每个权重使用多少位。越多：细节越干净，越慢。fast：1.4。balanced：1.58。best：2.25，从 SSD 多读 40%。full：每一步都是 4，读取量为 2.5 倍。QTIP 等固定位数的权重保持不变。"
    },
    "ref_latents": {
     "tooltip": "来自 'MAGI-2 Home Encode References'。请给 'MAGI-2 Home Text Encode' 接上同样的参考。一批中的所有片段共用它们。"
@@ -1277,7 +1277,7 @@
     "tooltip": "您的提示词，来自 'MAGI-2 Home Text Encode'。"
    },
    "quality": {
-    "tooltip": "模型每个权重使用多少位。越多：细节越干净，越慢。fast：1.4。balanced：1.58。best：2.25，从 SSD 多读 40%。QTIP 等固定位数的权重保持不变。"
+    "tooltip": "模型每个权重使用多少位。越多：细节越干净，越慢。fast：1.4。balanced：1.58。best：2.25，从 SSD 多读 40%。full：每一步都是 4，读取量为 2.5 倍。QTIP 等固定位数的权重保持不变。"
    },
    "ref_latents": {
     "tooltip": "来自 'MAGI-2 Home Encode References'。请给 'MAGI-2 Home Text Encode' 接上同样的参考。一批中的所有片段共用它们。"
@@ -1344,7 +1344,7 @@
     "tooltip": "您的提示词，来自 'MAGI-2 Home Text Encode'。"
    },
    "quality": {
-    "tooltip": "模型每个权重使用多少位。越多：细节越干净，越慢。fast：1.4。balanced：1.58。best：2.25，从 SSD 多读 40%。QTIP 等固定位数的权重保持不变。"
+    "tooltip": "模型每个权重使用多少位。越多：细节越干净，越慢。fast：1.4。balanced：1.58。best：2.25，从 SSD 多读 40%。full：每一步都是 4，读取量为 2.5 倍。QTIP 等固定位数的权重保持不变。"
    },
    "ref_latents": {
     "tooltip": "来自 'MAGI-2 Home Encode References'。请给 'MAGI-2 Home Text Encode' 接上同样的参考。一批中的所有片段共用它们。"
@@ -1409,7 +1409,7 @@
     "tooltip": "LoRA 在步骤中的哪里结束。1：最后一步之后。0.75：4 步中的第 3 步之后，或 8 步中的第 6 步之后。两个 LoRA 先后使用时，把这个数字填到第二个的 start_percent。"
    },
    "first_step": {
-    "tooltip": "LoRA 从这一步开始起作用；之前的步不使用它。1：从头开始。越大：动作和硬切镜头越接近不用 LoRA 的模型。scheduler 为 'simple' 时，之前的步与 16 步片段中的一样小，其余的步分担剩下的部分。不增加用时。"
+    "tooltip": "LoRA 从这一步开始起作用；之前的步不使用它。1：从头开始。越大：动作和硬切镜头越接近不用 LoRA 的模型。scheduler 为 'simple' 时，之前的步与 16 步片段中的一样小，其余的步分担剩下的部分。如果那里已有少步数 LoRA 在起作用，所有步的大小都不变。不增加用时。"
    },
    "last_step": {
     "tooltip": "LoRA 到这一步为止起作用。之后的步不使用它。10000：直到结束。"
@@ -1446,7 +1446,7 @@
     "tooltip": "LoRA 在步骤中的哪里结束。1：最后一步之后。0.75：4 步中的第 3 步之后，或 8 步中的第 6 步之后。两个 LoRA 先后使用时，把这个数字填到第二个的 start_percent。"
    },
    "first_step": {
-    "tooltip": "LoRA 从这一步开始起作用；之前的步不使用它。1：从头开始。越大：动作和硬切镜头越接近不用 LoRA 的模型。scheduler 为 'simple' 时，之前的步与 16 步片段中的一样小，其余的步分担剩下的部分。不增加用时。"
+    "tooltip": "LoRA 从这一步开始起作用；之前的步不使用它。1：从头开始。越大：动作和硬切镜头越接近不用 LoRA 的模型。scheduler 为 'simple' 时，之前的步与 16 步片段中的一样小，其余的步分担剩下的部分。如果那里已有少步数 LoRA 在起作用，所有步的大小都不变。不增加用时。"
    },
    "last_step": {
     "tooltip": "LoRA 到这一步为止起作用。之后的步不使用它。10000：直到结束。"
@@ -1483,7 +1483,7 @@
     "tooltip": "常驻显卡的权重占用多少 GB 显存。越多越快，太多则片段可能报错停止。-1：其他内容之外剩下的全部。"
    },
    "experts": {
-    "tooltip": "MAGI-2 的权重。auto：为这些节点制作的文件，没有则用已安装的最小文件。文件越小读取越快，越大越精确。分成多个文件的权重：选择 1-bit 文件，或 MAGI-2-INT4-ConvRot、lf_progressive 的文件夹。"
+    "tooltip": "MAGI-2 的权重。auto：为这些节点制作的文件，没有则用已安装的最小文件。如果 SSD 读取达到 7 GB/s 或更快，auto 会优先选择 4 位或更高的文件。文件越小读取越快，越大越精确。分成多个文件的权重：选择 1-bit 文件，或 MAGI-2-INT4-ConvRot、lf_progressive 的文件夹。"
    },
    "keep_experts": {
     "tooltip": "实验性。专家越少，等待 SSD 的电脑就越快，但细节可能变差。适合单个镜头。在有多个镜头的故事里，镜头切换处可能变模糊。接续另一段视频的片段，用 50% 时可能出现亮点：这时请用 75% 或更多。half：每一步只读取它最需要的一半。auto：相同，但前两步全部读取。75%、50%：较小的下载文件也可以用。"
@@ -1645,7 +1645,7 @@
     "tooltip": "来自 'MAGI-2 Home Text Encode'。描述发生什么、有哪些声响、说了什么话。"
    },
    "quality": {
-    "tooltip": "模型每个权重使用多少位。越多：细节越干净，越慢。fast：1.4。balanced：1.58。best：2.25，从 SSD 多读 40%。QTIP 等固定位数的权重保持不变。"
+    "tooltip": "模型每个权重使用多少位。越多：细节越干净，越慢。fast：1.4。balanced：1.58。best：2.25，从 SSD 多读 40%。full：每一步都是 4，读取量为 2.5 倍。QTIP 等固定位数的权重保持不变。"
    },
    "ref_latents": {
     "tooltip": "来自 'MAGI-2 Home Encode References'。请给 'MAGI-2 Home Text Encode' 接上同样的参考。一批中的所有片段共用它们。"
@@ -2563,7 +2563,7 @@
     "tooltip": "每秒帧数。模型是为 12.5 和 25 制作的。25 动作更流畅，用时更长。"
    },
    "quality": {
-    "tooltip": "模型每个权重使用多少位。越多：细节越干净，越慢。fast：1.4。balanced：1.58。best：2.25，从 SSD 多读 40%。QTIP 等固定位数的权重保持不变。"
+    "tooltip": "模型每个权重使用多少位。越多：细节越干净，越慢。fast：1.4。balanced：1.58。best：2.25，从 SSD 多读 40%。full：每一步都是 4，读取量为 2.5 倍。QTIP 等固定位数的权重保持不变。"
    },
    "seconds": {
     "tooltip": "片段的长度，向上取到模型能生成的值。越长用时越多，占用的显存也越多。0：一张静态图片，没有声音。"

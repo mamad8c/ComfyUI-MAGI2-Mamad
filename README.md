@@ -16,7 +16,7 @@ Write what happens, and get a video with sound: up to 30 seconds in one go, with
 
 - An RTX 30, 40 or 50, or a workstation card of these generations, [with 8 GB or more](docs/your-pc.md), and [NVIDIA driver](https://www.nvidia.com/drivers) 580 or newer. Or [a rented card](docs/without-a-card.md), also [on Google Colab](docs/google-colab.md)
 - 32 GB of RAM, [or less](docs/your-pc.md#less-than-32-gb-of-ram)
-- An NVMe SSD with 140 GB free. For [our larger weights](docs/weights.md): 340 GB
+- An NVMe SSD with 140 GB free. For the best picture, [4 bits](docs/weights.md): one with 7 GB/s or more, and 300 GB free
 - [ComfyUI](https://www.comfy.org/download) 0.50 or newer: install it and start it once. On Linux, our installer can do that. An old one may lack PyTorch for CUDA 12.8 or newer
 
 ## Your first clip
@@ -31,7 +31,7 @@ curl -fsSLO https://raw.githubusercontent.com/mamad8c/ComfyUI-MAGI2-Mamad/main/i
 python3 installer.py
 ```
 
-The installer finds ComfyUI, installs the nodes and offers the download: 134 GB, about 3 hours at 100 Mbit/s. It asks before it changes anything. Stopped? Start it again, and it goes on.
+The installer finds ComfyUI, installs the nodes and offers the download: 134 GB, about 3 hours at 100 Mbit/s. For [4 bits](docs/weights.md), 295 GB, add `--weights w4a8`. It asks before it changes anything. Stopped? Start it again, and it goes on.
 
 Or by hand, in the ComfyUI folder:
 

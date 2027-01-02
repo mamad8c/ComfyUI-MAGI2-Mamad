@@ -158,6 +158,7 @@ for name, meta, skip in (("magi2_dmd2_v3_4-6step_WIP_g0042.safetensors", None, (
     spec = spec_of(file, .5, "1", "auto, 38:0.5")
     assert spec["skip"] == skip and spec["shares"] == ((38, .5),), name
     files.append(file)
+assert all(map(L.few_steps, (*files[2:], "/x/Ludicrous.safetensors", "/x/magi2_4step_v1.safetensors"))) and not any(map(L.few_steps, (files[0], "/x/style_2000_steps.safetensors", "/x/style-500steps.safetensors", "/x/style_epoch3_step1200.safetensors", "/x/style_v2-step-800.safetensors", "", None)))
 from engine import when
 from engine.steps import schedule
 say = lambda *a: when.lines([spec_of(*a)], schedule(6)[0])

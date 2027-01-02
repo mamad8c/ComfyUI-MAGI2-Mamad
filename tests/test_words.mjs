@@ -13,6 +13,11 @@ assert.equal(say`Step ${"{1}"} of ${8}`, "共 8 步，第 {1} 步");            
 assert.equal(say("Stop"), "Stop");                                    // empty or broken: English
 assert.equal(say("Undo"), "Undo");
 assert.equal(say("constructor"), "constructor");
+const heard = { "75% is enough.": "75 % suffisent.", "{0} bits, for a fast SSD ({1} GB/s)": "{0} bits, SSD rapide ({1} GB/s)", "Skin gets smoother.": "La peau devient plus lisse." };
+use(heard);
+assert.equal(say.heard("Skin gets smoother. 75% is enough."), "La peau devient plus lisse. 75 % suffisent.");             // found with its numbers, or with any
+assert.equal(say.heard("4 bits, for a fast SSD (7 GB/s)"), "4 bits, SSD rapide (7 GB/s)");
+assert.equal(say.heard("Skin gets smoother. Nobody translated this."), "Skin gets smoother. Nobody translated this.");
 for (const broken of [null, undefined, "<html>", 404]) { use(broken); assert.equal(say("Close"), "Close"); }
 
 for (const [asked, found] of [["zh", "zh"], ["zh-CN", "zh"], ["zh-TW", "zh-TW"], ["zh-HK", "zh-TW"], ["pt", "pt-BR"], ["pt-BR", "pt-BR"], ["fr-CA", "fr"], ["JA", "ja"], ["en", undefined], ["de", undefined], ["", undefined], [null, undefined]])

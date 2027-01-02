@@ -63,6 +63,16 @@ def test_lora():
     assert [E.work(c, pc, p, i) > E.work(no_lora, pc, p, i) for i in range(8)] == [False, False, False, True, True, False, False, False]
 
 
+def test_second_lora():
+    """A LoRA that starts later leaves the steps before it as they are if one for few steps works there already."""
+    g = graph("lora_8_steps")
+    first, second = g["5"]["inputs"], dict(g["5"]["inputs"], model=["5", 0], lora_name="style.safetensors", first_step=6)
+    g["55"], g["6"]["inputs"]["model"] = dict(class_type="MAGI2HomeLoadLoRA", inputs=second), ["55", 0]
+    short = lambda **more: first.update({"first_step": 1, **more}) or wish(g)["short"]
+    assert [short(), short(end_percent=.5), short(end_percent=1.), short(lora_name="another.safetensors"), short(lora_name="style.safetensors")] == [0, 5, 0, 5, 0]
+    assert [short(first_step=5), short(lora_name=second["lora_name"], last_step=5), short(lora_name="turbo.safetensors", last_step=4)] == [5, 0, 5]
+
+
 def test_sound_only_lora():
     g = graph("references_lora_prompts")
     load = g["23"]["inputs"]
@@ -160,6 +170,7 @@ def test_lora_sets():
 if __name__ == "__main__":
     test_lora()
     test_lora_sets()
+    test_second_lora()
     test_sound_only_lora()
     test_advanced()
     test_custom()
